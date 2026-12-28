@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 05:37:06 HKT",
-  "updated_at_et": "2026-12-28 16:37:06 ET",
+  "updated_at_hkt": "2026-12-29 06:41:06 HKT",
+  "updated_at_et": "2026-12-28 17:41:06 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,16 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.14,
-      "change_pct": -2.93
+      "price": 88.07,
+      "change_pct": -3.01
     }
   },
   "news": [
+    {
+      "title": "Home Depot or Lowe’s? $1,000 in the Smaller Rival Came Out More Than $300 Ahead Over the Past Decade",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/home-depot-or-lowes-1000-in-the-smaller-rival-came-out-more-than-300-ahead-over-the-past-decade/"
+    },
     {
       "title": "What Does The Cuba Strike Mean For Stocks In 7 Days? In 5 Years?",
       "source": "Trefis",
@@ -80,11 +85,6 @@
       "title": "Chipotle Made Long-Term Investors a Fortune but the Last 5 Years Tell a Different Story",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/28/chipotle-made-long-term-investors-a-fortune-but-the-last-5-years-tell-a-different-story/"
-    },
-    {
-      "title": "How Much Nvidia Stock Is Too Much?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/nvda/articles/638194/how-much-nvidia-stock-is-too-much-the-133-000-risk/2026-12-28"
     }
   ],
   "strong_momentum": [],
