@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股智能篩選器與市場情報終端 | US Stock Screener</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .glass {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .row-hover:hover { background: rgba(30, 41, 59, 0.85); }
+    .tab-active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部即時雙時鐘與市場狀態列 -->
+  <div class="bg-slate-950 border-b border-slate-800 px-4 py-1.5 text-xs">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">🇭🇰 香港時間 (HKT):</span>
+          <span id="clock-hkt" class="font-mono font-semibold text-sky-300">--:--:--</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">🇺🇸 美東時間 (ET):</span>
+          <span id="clock-et" class="font-mono font-semibold text-indigo-300">--:--:--</span>
+          <span id="market-session-badge" class="ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">偵測中...</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          備援快照模式
+        </span>
+        <span class="text-slate-400">數據更新: <strong id="data-updated-time" class="text-slate-200 font-mono">--</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 四巫日前一天自動提示橫幅（平日自動隱藏） -->
+  <div id="witching-eve-banner" class="hidden bg-amber-500/15 border-b border-amber-500/40 px-4 py-2 text-amber-200 text-sm">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-base">⚠️</span>
+        <span id="witching-eve-text" class="font-medium">明日為美股四巫日（Quadruple Witching Day），請留意期權結算引發的尾盤異動與量能放大。</span>
+      </div>
+      <button onclick="document.getElementById('witching-eve-banner').classList.add('hidden')" class="text-amber-300 hover:text-white text-xs px-2 py-0.5 rounded border border-amber-500/40">知道了</button>
+    </div>
+  </div>
+
+  <!-- 主導覽列與操作控制區 -->
+  <header class="glass sticky top-0 z-30 border-b border-slate-800 px-4 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow">US</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">美股智能篩選器與市場情報終端</h1>
+          <p class="text-[11px] text-slate-400">Strong Momentum (1C–2F) &amp; PRE Market Dual-Track Screener</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-refresh" onclick="loadCloudData(true)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 flex items-center gap-1.5 transition">
+          <span>🔄</span><span>重新整理</span>
+        </button>
+
+        <select id="auto-refresh-select" onchange="setAutoRefresh(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-200 border border-slate-700 focus:outline-none">
+          <option value="0">自動刷新: 關</option>
+          <option value="5">每 5 分鐘</option>
+          <option value="15" selected>每 15 分鐘</option>
+          <option value="60">每 60 分鐘</option>
+        </select>
+        <span id="refresh-countdown" class="text-[11px] font-mono text-slate-400 hidden sm:inline">--:--</span>
+
+        <label class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer flex items-center gap-1.5 transition">
+          <span>📂 匯入 JSON</span>
+          <input type="file" id="json-file-input" accept=".json" class="hidden" onchange="importLocalJson(event)" />
+        </label>
+
+        <button onclick="exportCurrentCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition">
+          ⬇️ 匯出 CSV
+        </button>
+
+        <button onclick="toggleCalendarDrawer(true)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40 transition">
+          📅 美股行事曆
+        </button>
+      </div>
+    </div>
+
+    <!-- 大市基準條 -->
+    <div id="benchmarks-bar" class="max-w-[1600px] mx-auto mt-3 pt-2.5 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+      <!-- JS 動態渲染 -->
+    </div>
+  </header>
+
+  <!-- 主內容區：左側精簡新聞欄 + 右側篩選器 -->
+  <main class="max-w-[1600px] w-full mx-auto px-4 py-4 flex-1 flex flex-col lg:flex-row gap-4">
+
+    <!-- 左側精簡市場新聞側欄 -->
+    <aside class="w-full lg:w-[272px] shrink-0">
+      <div class="glass rounded-xl p-3 lg:sticky lg:top-[142px] flex flex-col max-h-[420px] lg:max-h-[calc(100vh-165px)]">
+        <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-800">
+          <h2 class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+            <span>📰</span><span>市場焦點新聞</span>
+          </h2>
+          <span id="news-count" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">0</span>
+        </div>
+        <div id="news-list" class="space-y-2 overflow-y-auto pr-1 flex-1 text-xs">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主篩選工作區 -->
+    <section class="flex-1 min-w-0 flex flex-col gap-4">
+      <!-- 分頁切換與過濾列 -->
+      <div class="glass rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="tab-btn-momentum" onclick="switchTab('momentum')" class="tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🔥 強動能篩選方案
+          </button>
+          <button id="tab-btn-premarket" onclick="switchTab('premarket')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            ⚡ PRE Market 盤前裂口
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="search-input" type="text" oninput="renderActiveTab()" placeholder="搜尋代號或公司..." class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 border border-slate-700 text-slate-200 focus:outline-none focus:border-blue-500 w-40 sm:w-48" />
+          <label id="premarket-1c-filter-wrap" class="hidden items-center gap-1.5 text-xs text-slate-300 cursor-pointer bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <input type="checkbox" id="premarket-1c-only" onchange="renderActiveTab()" class="accent-blue-500" />
+            <span>僅顯示 1C 達標 (&gt;$50M)</span>
+          </label>
+          <label id="momentum-quasi-wrap" class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <input type="checkbox" id="show-quasi-toggle" checked onchange="renderActiveTab()" class="accent-blue-500" />
+            <span>顯示準強動能觀察池</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 強動能分頁內容 -->
+      <div id="panel-momentum" class="space-y-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>準則：1C 成交額&gt;$50M · 1D ADR&gt;3% · 2A 強勁FCF · 2B 三季EPS連增 · 2C 跑贏SPY · 2D 10&gt;50&gt;200MA · 2E 量能≥50D · 2F 距52W高位≤15%</span>
+            <span id="momentum-count" class="text-slate-300 font-semibold">0 隻標的</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
+                  <th class="py-2.5 px-3">代號 / 公司</th>
+                  <th class="py-2.5 px-3 text-right">收市價</th>
+                  <th class="py-2.5 px-3 text-right">漲跌幅</th>
+                  <th class="py-2.5 px-3 text-right">距52W高位</th>
+                  <th class="py-2.5 px-3 text-right">ADR%</th>
+                  <th class="py-2.5 px-3 text-right">成交額</th>
+                  <th class="py-2.5 px-3 text-right">量能倍數</th>
+                  <th class="py-2.5 px-3 text-right">RS vs SPY</th>
+                  <th class="py-2.5 px-3">基本面 (FCF / 3Q EPS)</th>
+                  <th class="py-2.5 px-3 text-center">狀態</th>
+                </tr>
+              </thead>
+              <tbody id="momentum-tbody" class="divide-y divide-slate-800/70">
+                <!-- JS 動態渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 選中股票詳情與 60 日均線圖 -->
+        <div id="stock-detail-card" class="glass rounded-xl p-4 hidden">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="detail-ticker" class="text-lg font-bold text-white">--</h3>
+                <span id="detail-name" class="text-xs text-slate-400">--</span>
+                <span id="detail-sector" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">--</span>
+              </div>
+              <p id="detail-ma-line" class="text-xs text-slate-400 mt-1 font-mono">--</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="detail-tv-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition">
+                📈 TradingView 圖表
+              </a>
+              <button onclick="document.getElementById('stock-detail-card').classList.add('hidden')" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <div class="xl:col-span-2 bg-slate-950/70 rounded-lg p-3 border border-slate-800">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+                <span>60 日收市走勢與均線參考</span>
+                <span id="detail-high-label" class="font-mono text-amber-300">52W High: --</span>
+              </div>
+              <div id="detail-svg-chart" class="w-full h-44"></div>
+            </div>
+            <div class="bg-slate-950/70 rounded-lg p-3 border border-slate-800 text-xs space-y-2">
+              <div class="font-semibold text-slate-200 pb-1.5 border-b border-slate-800">1C–2F 檢核清單</div>
+              <div id="detail-checklist" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRE Market 盤前裂口分頁內容 -->
+      <div id="panel-premarket" class="hidden space-y-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>雙軌準則：一般股裂口 ≥ 15% ｜ 中大型股 (市值 ≥ $20B) 裂口 ≥ 5% ｜ 1C 前日成交額 &gt; $50M ｜ 降冪排列</span>
+            <span id="premarket-count" class="text-slate-300 font-semibold">0 隻標的</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900/90 text-slate-400 border-b border-slate-800">
+                  <th class="py-2.5 px-3 text-center">#</th>
+                  <th class="py-2.5 px-3">代號 / 公司</th>
+                  <th class="py-2.5 px-3 text-right">市值 (USD)</th>
+                  <th class="py-2.5 px-3 text-right">前收市價</th>
+                  <th class="py-2.5 px-3 text-right">盤前報價</th>
+                  <th class="py-2.5 px-3 text-right">裂口高開 %</th>
+                  <th class="py-2.5 px-3 text-right">前日成交額</th>
+                  <th class="py-2.5 px-3">軌道 / 1C 狀態</th>
+                </tr>
+              </thead>
+              <tbody id="premarket-tbody" class="divide-y divide-slate-800/70">
+                <!-- JS 動態渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右側美股行事曆抽屜 -->
+  <div id="calendar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden" onclick="toggleCalendarDrawer(false)"></div>
+  <aside id="calendar-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-slate-950 border-l border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div>
+        <h2 class="text-base font-bold text-white">📅 美股重要事件與四巫日行事曆</h2>
+        <p class="text-[11px] text-slate-400">香港時間 (HKT) · 含 2027 年四個四巫日倒數</p>
+      </div>
+      <button onclick="toggleCalendarDrawer(false)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">關閉</button>
+    </div>
+    <div id="calendar-events-list" class="p-4 space-y-2.5 overflow-y-auto flex-1 text-xs">
+      <!-- JS 動態渲染 -->
+    </div>
+  </aside>
+
+  <script>
+    // 內建備援快照（當本機預覽或找不到 ./data.json 時自動退回）
+    const FALLBACK_DATA = {
+      updated_at_hkt: "2026-12-28 20:48:00 HKT (備援快照)",
+      updated_at_et: "2026-12-28 07:48:00 ET",
+      last_trade_date: "2026-12-24",
+      is_quadruple_witching: false,
+      benchmarks: {
+        spy: { symbol: "SPY", price: 735.60, change_pct: -0.63 },
+        qqq: { symbol: "QQQ", price: 673.20, change_pct: -1.08 },
+        dia: { symbol: "DIA", price: 502.50, change_pct: -0.40 },
+        iwm: { symbol: "IWM", price: 266.76, change_pct: -0.48 },
+        us10y: { symbol: "^TNX", price: 4.54, change_pct: 0.44 },
+        brent: { symbol: "BZ=F", price: 74.20, change_pct: 1.15 }
+      },
+      news: [
+        { title: "美國放行中國 AI 晶片出口管制法案，權重半導體盤前承壓", source: "Market Brief", url: "https://finance.yahoo.com" },
+        { title: "地緣局勢升溫推動資金流向避險資產與稀土板塊，USAR 盤前逆市急升", source: "Market Brief", url: "https://finance.yahoo.com" },
+        { title: "網安與雲端軟體龍頭 FTNT、PANW、SHOP 平安夜齊創 52 週新高", source: "Screener Note", url: "https://finance.yahoo.com" },
+        { title: "美股本週五（2027/01/01）元旦全日休市，留意年尾機構調倉量能", source: "Market Calendar", url: "https://finance.yahoo.com" }
+      ],
+      strong_momentum: [
+        {
+          ticker: "PANW", name: "Palo Alto Networks", sector: "Cybersecurity", market_cap_b: 407.7,
+          price: 500.95, change_pct: 0.88, ma10: 486.4, ma50: 452.1, ma200: 389.5,
+          high_52w: 506.91, dist_52w_pct: -1.18, adr_pct: 4.80, dollar_vol_m: 1441.0,
+          vol_ratio: 1.03, vol_ok: true, rs_1m_vs_spy: 38.2, ret_1m: 41.9,
+          fcf_ok: true, fcf_note: "極強 ($4.64B TTM)", eps_ok: true, eps_yoy_3q: [24.0, 21.5, 19.8],
+          tier: "strong",
+          history_60d: [410,414,412,418,421,419,425,428,430,427,433,436,440,438,444,448,445,451,455,459,456,462,465,468,464,470,473,476,472,478,481,484,480,486,489,492,488,494,497,500.95]
+        },
+        {
+          ticker: "LSCC", name: "Lattice Semiconductor", sector: "Semiconductors", market_cap_b: 25.4,
+          price: 185.40, change_pct: 0.82, ma10: 181.2, ma50: 162.8, ma200: 128.4,
+          high_52w: 190.79, dist_52w_pct: -2.82, adr_pct: 5.48, dollar_vol_m: 306.0,
+          vol_ratio: 1.58, vol_ok: true, rs_1m_vs_spy: 44.5, ret_1m: 48.2,
+          fcf_ok: true, fcf_note: "極強 (Q3 $77.6M)", eps_ok: true, eps_yoy_3q: [157.1, 120.8, 86.4],
+          tier: "strong",
+          history_60d: [132,135,138,136,141,144,142,147,150,149,154,158,155,160,163,161,166,169,167,172,175,173,178,181,179,183,186,184,188,190,187,183.9,185.4]
+        }
+      ],
+      quasi_momentum: [
+        {
+          ticker: "FTNT", name: "Fortinet Inc.", sector: "Cybersecurity", market_cap_b: 154.2,
+          price: 202.14, change_pct: 1.37, ma10: 194.5, ma50: 171.2, ma200: 138.9,
+          high_52w: 204.50, dist_52w_pct: -1.15, adr_pct: 5.00, dollar_vol_m: 451.0,
+          vol_ratio: 0.38, vol_ok: false, rs_1m_vs_spy: 48.9, ret_1m: 52.6,
+          fcf_ok: true, fcf_note: "極強 (OCF率>38%)", eps_ok: true, eps_yoy_3q: [26.0, 22.4, 18.9],
+          tier: "quasi",
+          history_60d: [142,145,148,151,149,154,157,160,158,163,167,170,168,173,176,179,177,182,185,188,186,191,194,196,199.41,202.14]
+        },
+        {
+          ticker: "SHOP", name: "Shopify Inc.", sector: "Software / E-Commerce", market_cap_b: 232.0,
+          price: 179.99, change_pct: 0.85, ma10: 174.1, ma50: 158.6, ma200: 131.4,
+          high_52w: 184.50, dist_52w_pct: -2.44, adr_pct: 5.10, dollar_vol_m: 1070.0,
+          vol_ratio: 0.53, vol_ok: false, rs_1m_vs_spy: 36.1, ret_1m: 39.8,
+          fcf_ok: true, fcf_note: "強勁 ($2.66B TTM)", eps_ok: true, eps_yoy_3q: [41.9, 20.0, 44.0],
+          tier: "quasi",
+          history_60d: [134,137,139,138,142,145,144,149,152,150,155,158,156,161,164,162,167,170,168,173,176,178.48,179.99]
+        }
+      ],
+      pre_market: [
+        { ticker: "COOT", name: "Australian Oilseeds", market_cap_b: 0.0009, prev_close: 1.04, pre_market_price: 1.63, gap_pct: 56.25, prev_dollar_vol_m: 0.19, track: "一般股 ≥15%" },
+        { ticker: "SPPL", name: "Simpple Ltd.", market_cap_b: 0.0208, prev_close: 2.13, pre_market_price: 3.10, gap_pct: 45.54, prev_dollar_vol_m: 0.01, track: "一般股 ≥15%" },
+        { ticker: "FOFO", name: "Hang Feng Tech", market_cap_b: 0.0009, prev_close: 0.11, pre_market_price: 0.14, gap_pct: 31.76, prev_dollar_vol_m: 28.85, track: "一般股 ≥15%" },
+        { ticker: "VNTG", name: "Vantage Corp", market_cap_b: 0.0147, prev_close: 0.475, pre_market_price: 0.62, gap_pct: 29.98, prev_dollar_vol_m: 0.01, track: "一般股 ≥15%" },
+        { ticker: "MRNO", name: "Murano Global", market_cap_b: 0.0123, prev_close: 0.153, pre_market_price: 0.19, gap_pct: 23.73, prev_dollar_vol_m: 0.10, track: "一般股 ≥15%" },
+        { ticker: "EHGO", name: "Eshallgo Intl", market_cap_b: 0.0033, prev_close: 3.44, pre_market_price: 4.10, gap_pct: 19.19, prev_dollar_vol_m: 63.95, track: "一般股 ≥15%" },
+        { ticker: "HCAI", name: "Huachen AI Parking", market_cap_b: 0.0001, prev_close: 0.0162, pre_market_price: 0.02, gap_pct: 16.67, prev_dollar_vol_m: 3.16, track: "一般股 ≥15%" },
+        { ticker: "TMDE", name: "TMD Energy Ltd", market_cap_b: 0.0113, prev_close: 0.48, pre_market_price: 0.56, gap_pct: 16.64, prev_dollar_vol_m: 0.20, track: "一般股 ≥15%" }
+      ]
+    };
+
+    const CALENDAR_EVENTS = [
+      { date: "2027-01-01", title: "美國元旦假期（美股全日休市）", tag: "休市", color: "rose" },
+      { date: "2027-03-19", title: "2027 Q1 美股四巫日 (Quadruple Witching)", tag: "四巫日", color: "amber" },
+      { date: "2027-06-18", title: "2027 Q2 美股四巫日 (Quadruple Witching)", tag: "四巫日", color: "amber" },
+      { date: "2027-09-17", title: "2027 Q3 美股四巫日 (Quadruple Witching)", tag: "四巫日", color: "amber" },
+      { date: "2027-12-17", title: "2027 Q4 美股四巫日 (Quadruple Witching)", tag: "四巫日", color: "amber" }
+    ];
+
+    let appData = structuredClone(FALLBACK_DATA);
+    let activeTab = "momentum";
+    let refreshTimer = null;
+    let countdownSec = 900;
+
+    // 1. 即時香港 / 美東雙時鐘 + 交易時段判斷
+    function updateClocks() {
+      const now = new Date();
+      const hktFmt = new Intl.DateTimeFormat("zh-HK", {
+        timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      });
+      const etFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      });
+      document.getElementById("clock-hkt").textContent = hktFmt.format(now);
+      document.getElementById("clock-et").textContent = etFmt.format(now);
+
+      const etParts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(now);
+      const weekday = etParts.find(p => p.type === "weekday")?.value || "";
+      const hr = parseInt(etParts.find(p => p.type === "hour")?.value || "0", 10);
+      const min = parseInt(etParts.find(p => p.type === "minute")?.value || "0", 10);
+      const mins = hr * 60 + min;
+
+      const badge = document.getElementById("market-session-badge");
+      if (weekday === "Sat" || weekday === "Sun") {
+        badge.textContent = "週末休市";
+        badge.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400";
+      } else if (mins >= 240 && mins < 570) {
+        badge.textContent = "⚡ 盤前交易";
+        badge.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300";
+      } else if (mins >= 570 && mins < 960) {
+        badge.textContent = "🟢 正式開市";
+        badge.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300";
+      } else if (mins >= 960 && mins < 1200) {
+        badge.textContent = "🌙 盤後交易";
+        badge.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300";
+      } else {
+        badge.textContent = "休市時段";
+        badge.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400";
+      }
+    }
+
+    // 2. 四巫日前一天自動提示（僅前一日顯示）
+    function checkQuadrupleWitchingEve() {
+      const nowET = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const tomorrow = new Date(nowET);
+      tomorrow.setDate(nowET.getDate() + 1);
+      const m = tomorrow.getMonth() + 1;
+      const d = tomorrow.getDate();
+      const dow = tomorrow.getDay(); // 5 = Friday
+      if ([3, 6, 9, 12].includes(m) && dow === 5 && d >= 15 && d <= 21) {
+        const y = tomorrow.getFullYear();
+        const banner = document.getElementById("witching-eve-banner");
+        document.getElementById("witching-eve-text").textContent =
+          `提醒：明日（${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}）為美股四巫日，請留意衍生品結算引致的尾盤量能異動。`;
+        banner.classList.remove("hidden");
+      }
+    }
+
+    // 3. 讀取雲端 ./data.json（帶防快取時間戳）
+    async function loadCloudData(manual = false) {
+      const syncBadge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        appData = json;
+        syncBadge.textContent = "🟢 雲端實時同步 (./data.json)";
+        syncBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+      } catch (err) {
+        if (!manual) appData = structuredClone(FALLBACK_DATA);
+        syncBadge.textContent = "🟠 備援快照模式";
+        syncBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+      }
+      renderAll();
+    }
+
+    function importLocalJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          appData = JSON.parse(e.target.result);
+          const syncBadge = document.getElementById("sync-badge");
+          syncBadge.textContent = `📁 已匯入本機檔案 (${file.name})`;
+          syncBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40";
+          renderAll();
+        } catch (err) {
+          alert("JSON 格式錯誤，請確認檔案為 scanner.py 產生的 data.json。");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function setAutoRefresh(minsStr) {
+      const mins = parseInt(minsStr, 10);
+      if (refreshTimer) clearInterval(refreshTimer);
+      const cdEl = document.getElementById("refresh-countdown");
+      if (!mins || mins <= 0) {
+        cdEl.textContent = "已關閉";
+        return;
+      }
+      countdownSec = mins * 60;
+      refreshTimer = setInterval(() => {
+        countdownSec--;
+        if (countdownSec <= 0) {
+          loadCloudData(true);
+          countdownSec = mins * 60;
+        }
+        const m = String(Math.floor(countdownSec / 60)).padStart(2, "0");
+        const s = String(countdownSec % 60).padStart(2, "0");
+        cdEl.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function renderAll() {
+      document.getElementById("data-updated-time").textContent = appData.updated_at_hkt || "--";
+      renderBenchmarks();
+      renderNews();
+      renderActiveTab();
+      renderCalendar();
+    }
+
+    function renderBenchmarks() {
+      const container = document.getElementById("benchmarks-bar");
+      const bm = appData.benchmarks || {};
+      const order = [
+        { k: "spy", label: "標普500 (SPY)" },
+        { k: "qqq", label: "納指100 (QQQ)" },
+        { k: "dia", label: "道瓊斯 (DIA)" },
+        { k: "iwm", label: "羅素2000 (IWM)" },
+        { k: "us10y", label: "10Y 美債息" },
+        { k: "brent", label: "布蘭特期油" }
+      ];
+      container.innerHTML = order.map(o => {
+        const d = bm[o.k];
+        if (!d) return "";
+        const pos = (d.change_pct || 0) >= 0;
+        const cls = pos ? "text-emerald-400" : "text-rose-400";
+        const sign = pos ? "+" : "";
+        return `
+          <div class="bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="text-slate-400 truncate">${o.label}</span>
+            <div class="text-right font-mono">
+              <span class="text-slate-100 font-semibold">${o.k === "us10y" ? d.price + "%" : "$" + d.price}</span>
+              <span class="ml-1 ${cls}">${sign}${d.change_pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNews() {
+      const list = appData.news || [];
+      document.getElementById("news-count").textContent = list.length;
+      const el = document.getElementById("news-list");
+      if (!list.length) {
+        el.innerHTML = `<div class="text-slate-500 py-4 text-center">暫無最新市場新聞</div>`;
+        return;
+      }
+      el.innerHTML = list.map(n => `
+        <a href="${n.url || "#"}" target="_blank" rel="noopener" class="block p-2 rounded-lg bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800/80 transition">
+          <p class="text-slate-200 leading-snug line-clamp-2">${n.title}</p>
+          <span class="text-[10px] text-slate-400 mt-1 block">${n.source || "News"}</span>
+        </a>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("panel-momentum").classList.toggle("hidden", tab !== "momentum");
+      document.getElementById("panel-premarket").classList.toggle("hidden", tab !== "premarket");
+
+      document.getElementById("tab-btn-momentum").className = tab === "momentum"
+        ? "tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+        : "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white transition";
+      document.getElementById("tab-btn-premarket").className = tab === "premarket"
+        ? "tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+        : "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white transition";
+
+      document.getElementById("premarket-1c-filter-wrap").classList.toggle("hidden", tab !== "premarket");
+      document.getElementById("premarket-1c-filter-wrap").classList.toggle("flex", tab === "premarket");
+      document.getElementById("momentum-quasi-wrap").classList.toggle("hidden", tab !== "momentum");
+      document.getElementById("momentum-quasi-wrap").classList.toggle("flex", tab === "momentum");
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      if (activeTab === "momentum") renderMomentumTable(q);
+      else renderPreMarketTable(q);
+    }
+
+    function renderMomentumTable(q) {
+      const showQuasi = document.getElementById("show-quasi-toggle").checked;
+      let rows = [...(appData.strong_momentum || [])];
+      if (showQuasi) rows = rows.concat(appData.quasi_momentum || []);
+      if (q) rows = rows.filter(r => r.ticker.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q));
+
+      document.getElementById("momentum-count").textContent = `${rows.length} 隻標的`;
+      const tbody = document.getElementById("momentum-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">暫無符合條件的強動能標的</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, idx) => {
+        const pos = (r.change_pct || 0) >= 0;
+        const epsTxt = (r.eps_yoy_3q || []).map(v => `${v >= 0 ? "+" : ""}${v}%`).join(" / ");
+        const badge = r.tier === "strong"
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">🔥 強動能</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">⏳ 準動能</span>`;
+        return `
+          <tr class="row-hover cursor-pointer transition" onclick='showStockDetail(${JSON.stringify(r).replace(/'/g, "&apos;")})'>
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-white">${r.ticker}</div>
+              <div class="text-[11px] text-slate-400 truncate max-w-[140px]">${r.name || ""}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold text-white">$${r.price}</td>
+            <td class="py-2.5 px-3 text-right font-mono ${pos ? "text-emerald-400" : "text-rose-400"}">${pos ? "+" : ""}${r.change_pct}%</td>
+            <td class="py-2.5 px-3 text-right font-mono text-sky-300">${r.dist_52w_pct}%</td>
+            <td class="py-2.5 px-3 text-right font-mono">${r.adr_pct}%</td>
+            <td class="py-2.5 px-3 text-right font-mono">$${r.dollar_vol_m}M</td>
+            <td class="py-2.5 px-3 text-right font-mono ${r.vol_ratio >= 1 ? "text-emerald-300 font-semibold" : "text-slate-400"}">${r.vol_ratio}x</td>
+            <td class="py-2.5 px-3 text-right font-mono text-emerald-400">+${r.rs_1m_vs_spy}%</td>
+            <td class="py-2.5 px-3">
+              <div class="text-slate-200">${r.fcf_note || "--"}</div>
+              <div class="text-[10px] text-slate-400 font-mono">EPS: ${epsTxt || "--"}</div>
+            </td>
+            <td class="py-2.5 px-3 text-center">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function showStockDetail(r) {
+      const card = document.getElementById("stock-detail-card");
+      card.classList.remove("hidden");
+      document.getElementById("detail-ticker").textContent = `${r.ticker} ($${r.price})`;
+      document.getElementById("detail-name").textContent = r.name || "";
+      document.getElementById("detail-sector").textContent = r.sector || "US Equity";
+      document.getElementById("detail-ma-line").textContent =
+        `10MA: $${r.ma10}  |  50MA: $${r.ma50}  |  200MA: $${r.ma200}  |  市值: $${r.market_cap_b || "--"}B`;
+      document.getElementById("detail-high-label").textContent = `52W High: $${r.high_52w} (${r.dist_52w_pct}%)`;
+      document.getElementById("detail-tv-link").href = `https://www.tradingview.com/chart/?symbol=${r.ticker}`;
+
+      // 繪製 60 日 SVG 走勢圖
+      const pts = r.history_60d && r.history_60d.length > 2 ? r.history_60d : [r.ma200, r.ma50, r.ma10, r.price];
+      const minV = Math.min(...pts, r.ma50 || pts[0]) * 0.98;
+      const maxV = Math.max(...pts, r.high_52w || pts[0]) * 1.01;
+      const W = 600, H = 160;
+      const scaleX = i => (i / (pts.length - 1)) * (W - 20) + 10;
+      const scaleY = v => H - 15 - ((v - minV) / (maxV - minV || 1)) * (H - 30);
+      const poly = pts.map((v, i) => `${scaleX(i).toFixed(1)},${scaleY(v).toFixed(1)}`).join(" ");
+      const y52 = scaleY(r.high_52w || maxV);
+      const y10 = scaleY(r.ma10 || pts[pts.length - 1]);
+      const y50 = scaleY(r.ma50 || minV);
+
+      document.getElementById("detail-svg-chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
+          <line x1="10" y1="${y52}" x2="${W-10}" y2="${y52}" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1" opacity="0.7" />
+          <line x1="10" y1="${y10}" x2="${W-10}" y2="${y10}" stroke="#38bdf8" stroke-dasharray="3 3" stroke-width="1" opacity="0.7" />
+          <line x1="10" y1="${y50}" x2="${W-10}" y2="${y50}" stroke="#a855f7" stroke-dasharray="3 3" stroke-width="1" opacity="0.6" />
+          <polyline fill="none" stroke="#34d399" stroke-width="2.2" points="${poly}" />
+        </svg>
+      `;
+
+      const checks = [
+        ["1C 每日成交額 > $50M", r.dollar_vol_m > 50, `$${r.dollar_vol_m}M`],
+        ["1D 波動率 ADR% > 3%", r.adr_pct > 3, `${r.adr_pct}%`],
+        ["2A 自由現金流強勁", r.fcf_ok, r.fcf_note || "達標"],
+        ["2B 近三季 YoY EPS 連增", r.eps_ok, (r.eps_yoy_3q || []).join("% / ") + "%"],
+        ["2C 相對 SPY 強勢", r.rs_1m_vs_spy > 0, `+${r.rs_1m_vs_spy}%`],
+        ["2D 股價 > 10 > 50 > 200MA", r.price > r.ma10 && r.ma10 > r.ma50 && r.ma50 > r.ma200, "多頭排列"],
+        ["2E 量能 ≥ 50日均量", r.vol_ok, `${r.vol_ratio}x`],
+        ["2F 距 52 週高位 ≤ 15%", r.dist_52w_pct >= -15, `${r.dist_52w_pct}%`]
+      ];
+      document.getElementById("detail-checklist").innerHTML = checks.map(([lbl, ok, val]) => `
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300">${ok ? "✅" : "⏳"} ${lbl}</span>
+          <span class="font-mono ${ok ? "text-emerald-300" : "text-amber-300"}">${val}</span>
+        </div>
+      `).join("");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderPreMarketTable(q) {
+      const only1C = document.getElementById("premarket-1c-only").checked;
+      let rows = [...(appData.pre_market || [])];
+      if (only1C) rows = rows.filter(r => (r.prev_dollar_vol_m || 0) > 50);
+      if (q) rows = rows.filter(r => r.ticker.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q));
+      rows.sort((a, b) => (b.gap_pct || 0) - (a.gap_pct || 0));
+
+      document.getElementById("premarket-count").textContent = `${rows.length} 隻標的`;
+      const tbody = document.getElementById("premarket-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500">目前時段暫無符合雙軌條件的盤前裂口高開股</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const pass1C = (r.prev_dollar_vol_m || 0) > 50;
+        const mcapTxt = r.market_cap_b >= 1 ? `$${r.market_cap_b.toFixed(2)}B` : `$${(r.market_cap_b * 1000).toFixed(2)}M`;
+        return `
+          <tr class="row-hover transition">
+            <td class="py-2.5 px-3 text-center text-slate-400 font-mono">${i + 1}</td>
+            <td class="py-2.5 px-3">
+              <a href="https://www.tradingview.com/chart/?symbol=${r.ticker}" target="_blank" rel="noopener" class="font-bold text-blue-400 hover:underline">${r.ticker}</a>
+              <div class="text-[11px] text-slate-400 truncate max-w-[150px]">${r.name || ""}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono">${mcapTxt}</td>
+            <td class="py-2.5 px-3 text-right font-mono">$${r.prev_close}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold text-white">$${r.pre_market_price}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-400">+${r.gap_pct}%</td>
+            <td class="py-2.5 px-3 text-right font-mono ${pass1C ? "text-emerald-300 font-semibold" : "text-slate-400"}">$${r.prev_dollar_vol_m}M</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-200 mr-1">${r.track || "一般股 ≥15%"}</span>
+              ${pass1C
+                ? `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✅ 1C 達標</span>`
+                : `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-500">1C 未達標</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      document.getElementById("calendar-events-list").innerHTML = CALENDAR_EVENTS.map(ev => {
+        const dt = new Date(ev.date + "T00:00:00");
+        const diffDays = Math.ceil((dt - today) / (1000 * 60 * 60 * 24));
+        const cdTxt = diffDays > 0 ? `還有 ${diffDays} 天` : (diffDays === 0 ? "就是今天" : "已過");
+        const badgeCls = ev.color === "rose"
+          ? "bg-rose-500/20 text-rose-300 border-rose-500/30"
+          : "bg-amber-500/20 text-amber-300 border-amber-500/30";
+        return `
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-mono text-[11px] text-slate-400">${ev.date}</div>
+              <div class="text-slate-100 font-medium mt-0.5">${ev.title}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="px-2 py-0.5 rounded text-[10px] border ${badgeCls}">${ev.tag}</span>
+              <div class="text-[11px] text-slate-400 mt-1 font-mono">${cdTxt}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleCalendarDrawer(open) {
+      document.getElementById("calendar-overlay").classList.toggle("hidden", !open);
+      document.getElementById("calendar-drawer").classList.toggle("translate-x-full", !open);
+    }
+
+    function exportCurrentCSV() {
+      let csv = "";
+      let filename = "screener_export.csv";
+      if (activeTab === "momentum") {
+        const rows = [...(appData.strong_momentum || []), ...(appData.quasi_momentum || [])];
+        csv = "Ticker,Name,Price,Change%,Dist52W%,ADR%,DollarVolM,VolRatio,RS_vs_SPY,FCF,Tier\n" +
+          rows.map(r => `${r.ticker},"${r.name || ""}",${r.price},${r.change_pct},${r.dist_52w_pct},${r.adr_pct},${r.dollar_vol_m},${r.vol_ratio},${r.rs_1m_vs_spy},"${r.fcf_note || ""}",${r.tier}`).join("\n");
+        filename = "strong_momentum.csv";
+      } else {
+        const rows = appData.pre_market || [];
+        csv = "Ticker,Name,MarketCapB,PrevClose,PreMarketPrice,Gap%,PrevDollarVolM,Track\n" +
+          rows.map(r => `${r.ticker},"${r.name || ""}",${r.market_cap_b},${r.prev_close},${r.pre_market_price},${r.gap_pct},${r.prev_dollar_vol_m},"${r.track || ""}"`).join("\n");
+        filename = "pre_market_gaps.csv";
+      }
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 啟動初始化
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    checkQuadrupleWitchingEve();
+    setAutoRefresh(15);
+    loadCloudData(false);
+  </script>
+</body>
+</html>
