@@ -1,28 +1,28 @@
 {
-  "updated_at_hkt": "2026-12-29 01:46:36 HKT",
-  "updated_at_et": "2026-12-28 12:46:36 ET",
+  "updated_at_hkt": "2026-12-29 02:45:13 HKT",
+  "updated_at_et": "2026-12-28 13:45:13 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 737.14,
-      "change_pct": -0.42
+      "price": 738.5,
+      "change_pct": -0.23
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 675.42,
-      "change_pct": -0.8
+      "price": 677.75,
+      "change_pct": -0.45
     },
     "dia": {
       "symbol": "DIA",
-      "price": 504.21,
-      "change_pct": -0.06
+      "price": 504.54,
+      "change_pct": 0.0
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 266.96,
-      "change_pct": -0.41
+      "price": 267.01,
+      "change_pct": -0.4
     },
     "us10y": {
       "symbol": "^TNX",
@@ -31,11 +31,31 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.55,
-      "change_pct": -3.58
+      "price": 87.9,
+      "change_pct": -3.19
     }
   },
   "news": [
+    {
+      "title": "What Does The Cuba Strike Mean For Stocks In 7 Days? In 5 Years?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/639233/what-does-the-cuba-strike-mean-for-stocks-in-7-days-in-5-years/2026-12-28"
+    },
+    {
+      "title": "Retired With $1 Million? What The Cuba Strike Could Do To Your Savings",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/639222/retired-with-1-million-what-the-cuba-strike-could-do-to-your-savings/2026-12-28"
+    },
+    {
+      "title": "US Attacks Cuba: 5 Things Investors Must Know",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/rcl/articles/638817/us-attacks-cuba-5-things-investors-must-know/2026-12-28"
+    },
+    {
+      "title": "The US Struck Cuba. Stocks Rose In The Week After 11 Of 16 Past Strikes",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/639210/the-us-struck-cuba-stocks-rose-in-the-week-after-11-of-16-past-strikes/2026-12-28"
+    },
     {
       "title": "This Strategy Beat the Market by Almost 2-to-1 in 2026. Here’s Why You Shouldn’t Use It.",
       "source": "24/7 Wall St.",
@@ -65,26 +85,6 @@
       "title": "How Much Nvidia Stock Is Too Much?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/nvda/articles/638194/how-much-nvidia-stock-is-too-much-the-133-000-risk/2026-12-28"
-    },
-    {
-      "title": "If the AI Bubble Pops, These 2 Defensive Sector ETFs Are What I’d Invest In",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/etf/2026/12/28/if-the-ai-bubble-pops-these-2-defensive-sector-etfs-are-what-id-invest-in/"
-    },
-    {
-      "title": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/ant/articles/638670/you-may-already-own-42-000-of-nvidia-and-anthropic-add-more/2026-12-28"
-    },
-    {
-      "title": "You Took $80,000 In 2026. You Need $2,900 More",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/tip/articles/638769/you-took-80-000-from-savings-in-2026-in-2027-you-need-2-900-more/2026-12-28"
-    },
-    {
-      "title": "U.S. Attacks Cuba, Trade Deficit Reaches Record -$162.7B",
-      "source": "Zacks",
-      "url": "https://finance.yahoo.com/economy/policy/articles/u-attacks-cuba-trade-deficit-143700073.html"
     }
   ],
   "strong_momentum": [],
