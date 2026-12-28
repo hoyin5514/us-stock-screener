@@ -1,38 +1,38 @@
 {
-  "updated_at_hkt": "2026-12-29 02:45:13 HKT",
-  "updated_at_et": "2026-12-28 13:45:13 ET",
+  "updated_at_hkt": "2026-12-29 03:46:10 HKT",
+  "updated_at_et": "2026-12-28 14:46:10 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 738.5,
-      "change_pct": -0.23
+      "price": 738.73,
+      "change_pct": -0.2
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 677.75,
-      "change_pct": -0.45
+      "price": 677.99,
+      "change_pct": -0.42
     },
     "dia": {
       "symbol": "DIA",
-      "price": 504.54,
-      "change_pct": 0.0
+      "price": 504.46,
+      "change_pct": -0.01
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 267.01,
-      "change_pct": -0.4
+      "price": 267.33,
+      "change_pct": -0.28
     },
     "us10y": {
       "symbol": "^TNX",
       "price": 5.04,
-      "change_pct": 0.24
+      "change_pct": 0.16
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.9,
-      "change_pct": -3.19
+      "price": 88.01,
+      "change_pct": -3.07
     }
   },
   "news": [
