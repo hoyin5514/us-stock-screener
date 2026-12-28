@@ -1,0 +1,93 @@
+{
+  "updated_at_hkt": "2026-12-29 00:57:50 HKT",
+  "updated_at_et": "2026-12-28 11:57:50 ET",
+  "last_trade_date": "2026-12-28",
+  "is_quadruple_witching": false,
+  "benchmarks": {
+    "spy": {
+      "symbol": "SPY",
+      "price": 737.39,
+      "change_pct": -0.38
+    },
+    "qqq": {
+      "symbol": "QQQ",
+      "price": 676.19,
+      "change_pct": -0.68
+    },
+    "dia": {
+      "symbol": "DIA",
+      "price": 504.23,
+      "change_pct": -0.06
+    },
+    "iwm": {
+      "symbol": "IWM",
+      "price": 267.03,
+      "change_pct": -0.39
+    },
+    "us10y": {
+      "symbol": "^TNX",
+      "price": 5.03,
+      "change_pct": 0.0
+    },
+    "brent": {
+      "symbol": "BZ=F",
+      "price": 87.6,
+      "change_pct": -3.52
+    }
+  },
+  "news": [
+    {
+      "title": "This Strategy Beat the Market by Almost 2-to-1 in 2026. Here’s Why You Shouldn’t Use It.",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/etf/2026/12/28/this-strategy-beat-the-market-by-almost-2-to-1-in-2026-heres-why-you-shouldnt-use-it/"
+    },
+    {
+      "title": "Gold, Silver Or Copper For $100,000 In 2027?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/gld/articles/638359/gold-silver-or-copper-for-100-000-in-2027/2026-12-28"
+    },
+    {
+      "title": "3 Things To Watch This Week: A $5,600 Nvidia Tax Break, Taiwan And The Fed",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638899/3-things-to-watch-this-week-a-5-600-nvidia-tax-break-taiwan-and-the-fed/2026-12-28"
+    },
+    {
+      "title": "Forget Palantir and Nvidia: Comfort Systems Beat Every S&P 500 Stock Over 5 Years",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/forget-palantir-and-nvidia-comfort-systems-beat-every-sp-500-stock-over-5-years/"
+    },
+    {
+      "title": "Chipotle Made Long-Term Investors a Fortune but the Last 5 Years Tell a Different Story",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/28/chipotle-made-long-term-investors-a-fortune-but-the-last-5-years-tell-a-different-story/"
+    },
+    {
+      "title": "How Much Nvidia Stock Is Too Much?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/nvda/articles/638194/how-much-nvidia-stock-is-too-much-the-133-000-risk/2026-12-28"
+    },
+    {
+      "title": "If the AI Bubble Pops, These 2 Defensive Sector ETFs Are What I’d Invest In",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/etf/2026/12/28/if-the-ai-bubble-pops-these-2-defensive-sector-etfs-are-what-id-invest-in/"
+    },
+    {
+      "title": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/ant/articles/638670/you-may-already-own-42-000-of-nvidia-and-anthropic-add-more/2026-12-28"
+    },
+    {
+      "title": "You Took $80,000 In 2026. You Need $2,900 More",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/tip/articles/638769/you-took-80-000-from-savings-in-2026-in-2027-you-need-2-900-more/2026-12-28"
+    },
+    {
+      "title": "U.S. Attacks Cuba, Trade Deficit Reaches Record -$162.7B",
+      "source": "Zacks",
+      "url": "https://finance.yahoo.com/economy/policy/articles/u-attacks-cuba-trade-deficit-143700073.html"
+    }
+  ],
+  "strong_momentum": [],
+  "quasi_momentum": [],
+  "pre_market": []
+}
