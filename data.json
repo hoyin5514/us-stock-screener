@@ -1,41 +1,51 @@
 {
-  "updated_at_hkt": "2026-12-30 00:45:46 HKT",
-  "updated_at_et": "2026-12-29 11:45:46 ET",
+  "updated_at_hkt": "2026-12-30 01:41:39 HKT",
+  "updated_at_et": "2026-12-29 12:41:39 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 736.86,
-      "change_pct": -0.23
+      "price": 735.79,
+      "change_pct": -0.38
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 677.81,
-      "change_pct": -0.13
+      "price": 676.01,
+      "change_pct": -0.39
     },
     "dia": {
       "symbol": "DIA",
-      "price": 503.51,
-      "change_pct": -0.11
+      "price": 503.36,
+      "change_pct": -0.14
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 266.67,
-      "change_pct": -0.2
+      "price": 266.49,
+      "change_pct": -0.27
     },
     "us10y": {
       "symbol": "^TNX",
       "price": 5.06,
-      "change_pct": 0.44
+      "change_pct": 0.48
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.69,
-      "change_pct": -2.73
+      "price": 87.62,
+      "change_pct": -2.81
     }
   },
   "news": [
+    {
+      "title": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/elliott-wanted-to-break-up-phillips-66-the-stock-has-more-than-doubled-since/"
+    },
+    {
+      "title": "Merck's Cancer Drug Loses Its Patent In 2028. Sell?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/mrk/articles/638637/merck-s-cancer-drug-loses-its-patent-in-2028-sell/2026-12-29"
+    },
     {
       "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
       "source": "24/7 Wall St.",
@@ -75,16 +85,6 @@
       "title": "7 ETF Investment Themes Likely to Prevail in 2027",
       "source": "Zacks",
       "url": "https://finance.yahoo.com/markets/stocks/articles/7-etf-investment-themes-likely-130000473.html"
-    },
-    {
-      "title": "Selling $500,000 Of Nvidia: Is Waiting Until January Worth $2,700?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/nvda/articles/638569/selling-500-000-of-nvidia-is-waiting-until-january-worth-2-700/2026-12-29"
-    },
-    {
-      "title": "America's Trade Gap Hit A Record $163 Billion. Should You Sell Your S&P 500 Fund?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/639481/america-s-trade-gap-hit-a-record-163-billion-should-you-sell-your-s-p-500-fund/2026-12-29"
     }
   ],
   "strong_momentum": [],
