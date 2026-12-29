@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 20:51:37 HKT",
-  "updated_at_et": "2026-12-29 07:51:37 ET",
+  "updated_at_hkt": "2026-12-29 21:57:05 HKT",
+  "updated_at_et": "2026-12-29 08:57:05 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -26,16 +26,26 @@
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.04,
-      "change_pct": 0.16
+      "price": 5.07,
+      "change_pct": 0.64
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.95,
-      "change_pct": -2.44
+      "price": 87.84,
+      "change_pct": -2.56
     }
   },
   "news": [
+    {
+      "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Tuesday as Traders Assess Cuba Developments",
+      "source": "MT Newswires",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-134109778.html"
+    },
+    {
+      "title": "4 S&P 500 Healthcare Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/4-sp-500-healthcare-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/"
+    },
     {
       "title": "Selling $500,000 Of Nvidia: Is Waiting Until January Worth $2,700?",
       "source": "Trefis",
@@ -50,6 +60,11 @@
       "title": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/wall-street-sees-a-fifth-straight-up-year-for-the-sp-500-the-last-fifth-year-was-2007/"
+    },
+    {
+      "title": "5 Dividend ETFs Beating the S&P 500 in 2026, With Higher Yields",
+      "source": "Zacks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/5-dividend-etfs-beating-p-120000976.html"
     },
     {
       "title": "Only 1 In 4 Adults Exercises Enough. Could AI Make Our Minds Lazy Too?",
@@ -70,21 +85,6 @@
       "title": "Home Depot or Lowe’s? $1,000 in the Smaller Rival Came Out More Than $300 Ahead Over the Past Decade",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/28/home-depot-or-lowes-1000-in-the-smaller-rival-came-out-more-than-300-ahead-over-the-past-decade/"
-    },
-    {
-      "title": "What Does The Cuba Strike Mean For Stocks In 7 Days? In 5 Years?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/639233/what-does-the-cuba-strike-mean-for-stocks-in-7-days-in-5-years/2026-12-28"
-    },
-    {
-      "title": "Retired With $1 Million? What The Cuba Strike Could Do To Your Savings",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/639222/retired-with-1-million-what-the-cuba-strike-could-do-to-your-savings/2026-12-28"
-    },
-    {
-      "title": "US Attacks Cuba: 5 Things Investors Must Know",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/rcl/articles/638817/us-attacks-cuba-5-things-investors-must-know/2026-12-28"
     }
   ],
   "strong_momentum": [],
