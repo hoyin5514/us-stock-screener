@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 19:43:44 HKT",
-  "updated_at_et": "2026-12-29 06:43:44 ET",
+  "updated_at_hkt": "2026-12-29 20:51:37 HKT",
+  "updated_at_et": "2026-12-29 07:51:37 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,31 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.12,
-      "change_pct": -2.25
+      "price": 87.95,
+      "change_pct": -2.44
     }
   },
   "news": [
+    {
+      "title": "Selling $500,000 Of Nvidia: Is Waiting Until January Worth $2,700?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/nvda/articles/638569/selling-500-000-of-nvidia-is-waiting-until-january-worth-2-700/2026-12-29"
+    },
+    {
+      "title": "America's Trade Gap Hit A Record $163 Billion. Should You Sell Your S&P 500 Fund?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/639481/america-s-trade-gap-hit-a-record-163-billion-should-you-sell-your-s-p-500-fund/2026-12-29"
+    },
+    {
+      "title": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/wall-street-sees-a-fifth-straight-up-year-for-the-sp-500-the-last-fifth-year-was-2007/"
+    },
+    {
+      "title": "Only 1 In 4 Adults Exercises Enough. Could AI Make Our Minds Lazy Too?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638866/only-1-in-4-adults-exercises-enough-could-ai-make-our-minds-lazy-too/2026-12-29"
+    },
     {
       "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
       "source": "24/7 Wall St.",
@@ -65,26 +85,6 @@
       "title": "US Attacks Cuba: 5 Things Investors Must Know",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/rcl/articles/638817/us-attacks-cuba-5-things-investors-must-know/2026-12-28"
-    },
-    {
-      "title": "The US Struck Cuba. Stocks Rose In The Week After 11 Of 16 Past Strikes",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/639210/the-us-struck-cuba-stocks-rose-in-the-week-after-11-of-16-past-strikes/2026-12-28"
-    },
-    {
-      "title": "Nvidia Stock Held Steady After The Cuba Strike. The Bigger Risk Is China, 10% Of Its Sales",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/nvda/articles/639217/nvidia-stock-fell-after-the-cuba-strike-the-bigger-risk-is-china-10-of-its-sales/2026-12-28"
-    },
-    {
-      "title": "This Strategy Beat the Market by Almost 2-to-1 in 2026. Here’s Why You Shouldn’t Use It.",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/etf/2026/12/28/this-strategy-beat-the-market-by-almost-2-to-1-in-2026-heres-why-you-shouldnt-use-it/"
-    },
-    {
-      "title": "Gold, Silver Or Copper For $100,000 In 2027?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/gld/articles/638359/gold-silver-or-copper-for-100-000-in-2027/2026-12-28"
     }
   ],
   "strong_momentum": [],
