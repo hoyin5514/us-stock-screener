@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 18:49:50 HKT",
-  "updated_at_et": "2026-12-29 05:49:50 ET",
+  "updated_at_hkt": "2026-12-29 19:43:44 HKT",
+  "updated_at_et": "2026-12-29 06:43:44 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,16 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.77,
-      "change_pct": -1.53
+      "price": 88.12,
+      "change_pct": -2.25
     }
   },
   "news": [
+    {
+      "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/morgan-stanley-sees-the-sp-500-hitting-8700-as-the-bull-market-enters-its-next-phase/"
+    },
     {
       "title": "S&P 500, Nasdaq Futures Slip As Geopolitics Take Centerstage —  BE, NVDA, ASML, AAPL, IONQ In Focus",
       "source": "Stocktwits",
@@ -80,11 +85,6 @@
       "title": "Gold, Silver Or Copper For $100,000 In 2027?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/gld/articles/638359/gold-silver-or-copper-for-100-000-in-2027/2026-12-28"
-    },
-    {
-      "title": "3 Things To Watch This Week: A $5,600 Nvidia Tax Break, Taiwan And The Fed",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638899/3-things-to-watch-this-week-a-5-600-nvidia-tax-break-taiwan-and-the-fed/2026-12-28"
     }
   ],
   "strong_momentum": [],
