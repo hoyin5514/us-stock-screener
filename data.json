@@ -1,28 +1,28 @@
 {
-  "updated_at_hkt": "2026-12-30 02:46:48 HKT",
-  "updated_at_et": "2026-12-29 13:46:48 ET",
+  "updated_at_hkt": "2026-12-30 03:48:22 HKT",
+  "updated_at_et": "2026-12-29 14:48:22 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 734.88,
-      "change_pct": -0.5
+      "price": 735.83,
+      "change_pct": -0.37
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 674.54,
-      "change_pct": -0.61
+      "price": 674.17,
+      "change_pct": -0.66
     },
     "dia": {
       "symbol": "DIA",
-      "price": 502.81,
-      "change_pct": -0.25
+      "price": 503.73,
+      "change_pct": -0.07
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 265.88,
-      "change_pct": -0.5
+      "price": 266.1,
+      "change_pct": -0.42
     },
     "us10y": {
       "symbol": "^TNX",
@@ -31,11 +31,26 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.15,
-      "change_pct": -3.33
+      "price": 87.08,
+      "change_pct": -3.41
     }
   },
   "news": [
+    {
+      "title": "How Long Can a Comeback Take? $1,000 in Harley-Davidson From 2006 Is Still Worth Less Than $800 After a More Than 50% Rally This Year",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/how-long-can-a-comeback-take-1000-in-harley-davidson-from-2006-is-still-worth-less-than-800-after-a-more-than-50-rally-this-year/"
+    },
+    {
+      "title": "Microsoft Turned $1,000 Into More Than $7,300 in 10 Years Before Counting Dividends",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/microsoft-turned-1000-into-more-than-7300-in-10-years-before-counting-dividends/"
+    },
+    {
+      "title": "Southwest Airlines Has Gone Nowhere in a Decade. $1,000 Invested in 2016 Is Still Worth About $1,000",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/southwest-airlines-has-gone-nowhere-in-a-decade-1000-invested-in-2016-is-still-worth-about-1000/"
+    },
     {
       "title": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
       "source": "24/7 Wall St.",
@@ -70,21 +85,6 @@
       "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
-    },
-    {
-      "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Tuesday as Traders Assess Cuba Developments",
-      "source": "MT Newswires",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-134109778.html"
-    },
-    {
-      "title": "4 S&P 500 Healthcare Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/4-sp-500-healthcare-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/"
-    },
-    {
-      "title": "7 ETF Investment Themes Likely to Prevail in 2027",
-      "source": "Zacks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/7-etf-investment-themes-likely-130000473.html"
     }
   ],
   "strong_momentum": [],
