@@ -1,41 +1,56 @@
 {
-  "updated_at_hkt": "2026-12-29 22:17:48 HKT",
-  "updated_at_et": "2026-12-29 09:17:48 ET",
-  "last_trade_date": "2026-12-28",
+  "updated_at_hkt": "2026-12-29 22:49:46 HKT",
+  "updated_at_et": "2026-12-29 09:49:46 ET",
+  "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 738.58,
-      "change_pct": -0.22
+      "price": 737.93,
+      "change_pct": -0.09
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 678.67,
-      "change_pct": -0.32
+      "price": 677.94,
+      "change_pct": -0.11
     },
     "dia": {
       "symbol": "DIA",
-      "price": 504.08,
-      "change_pct": -0.09
+      "price": 504.37,
+      "change_pct": 0.06
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 267.21,
-      "change_pct": -0.32
+      "price": 267.43,
+      "change_pct": 0.08
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.06,
-      "change_pct": 0.48
+      "price": 5.07,
+      "change_pct": 0.6
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.15,
-      "change_pct": -2.22
+      "price": 88.21,
+      "change_pct": -2.15
     }
   },
   "news": [
+    {
+      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/"
+    },
+    {
+      "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/"
+    },
+    {
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
+    },
     {
       "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Tuesday as Traders Assess Cuba Developments",
       "source": "MT Newswires",
@@ -70,21 +85,6 @@
       "title": "5 Dividend ETFs Beating the S&P 500 in 2026, With Higher Yields",
       "source": "Zacks",
       "url": "https://finance.yahoo.com/markets/stocks/articles/5-dividend-etfs-beating-p-120000976.html"
-    },
-    {
-      "title": "Only 1 In 4 Adults Exercises Enough. Could AI Make Our Minds Lazy Too?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638866/only-1-in-4-adults-exercises-enough-could-ai-make-our-minds-lazy-too/2026-12-29"
-    },
-    {
-      "title": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/morgan-stanley-sees-the-sp-500-hitting-8700-as-the-bull-market-enters-its-next-phase/"
-    },
-    {
-      "title": "S&P 500, Nasdaq Futures Slip As Geopolitics Take Centerstage —  BE, NVDA, ASML, AAPL, IONQ In Focus",
-      "source": "Stocktwits",
-      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-slip-as-geopolitics-take-centerstage-be-nvda-asml-aapl-ionq-in-focus/cNdwBrIRaaS"
     }
   ],
   "strong_momentum": [],
