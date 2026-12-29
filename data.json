@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 05:37:42 HKT",
-  "updated_at_et": "2026-12-29 16:37:42 ET",
+  "updated_at_hkt": "2026-12-30 06:33:02 HKT",
+  "updated_at_et": "2026-12-29 17:33:02 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,16 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 86.85,
-      "change_pct": -3.66
+      "price": 86.92,
+      "change_pct": -3.58
     }
   },
   "news": [
+    {
+      "title": "The S&P 500 Curse? 2026’s New Members Are Down 6% on Average",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/the-sp-500-curse-2026s-new-members-are-down-6-on-average/"
+    },
     {
       "title": "How Long Can a Comeback Take? $1,000 in Harley-Davidson From 2006 Is Still Worth Less Than $800 After a More Than 50% Rally This Year",
       "source": "24/7 Wall St.",
@@ -80,11 +85,6 @@
       "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/"
-    },
-    {
-      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/"
     }
   ],
   "strong_momentum": [],
