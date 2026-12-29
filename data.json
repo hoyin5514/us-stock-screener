@@ -1,41 +1,46 @@
 {
-  "updated_at_hkt": "2026-12-29 23:45:46 HKT",
-  "updated_at_et": "2026-12-29 10:45:46 ET",
+  "updated_at_hkt": "2026-12-30 00:45:46 HKT",
+  "updated_at_et": "2026-12-29 11:45:46 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 737.18,
-      "change_pct": -0.19
+      "price": 736.86,
+      "change_pct": -0.23
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 678.65,
-      "change_pct": -0.0
+      "price": 677.81,
+      "change_pct": -0.13
     },
     "dia": {
       "symbol": "DIA",
-      "price": 503.68,
-      "change_pct": -0.08
+      "price": 503.51,
+      "change_pct": -0.11
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 266.88,
-      "change_pct": -0.13
+      "price": 266.67,
+      "change_pct": -0.2
     },
     "us10y": {
       "symbol": "^TNX",
       "price": 5.06,
-      "change_pct": 0.52
+      "change_pct": 0.44
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.24,
-      "change_pct": -2.12
+      "price": 87.69,
+      "change_pct": -2.73
     }
   },
   "news": [
+    {
+      "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/29/mercadolibre-stock-is-42-off-its-high-and-an-insider-is-buying/"
+    },
     {
       "title": "Case-Shiller Moderates, and Notes on Export Controls Act",
       "source": "Zacks",
@@ -80,11 +85,6 @@
       "title": "America's Trade Gap Hit A Record $163 Billion. Should You Sell Your S&P 500 Fund?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/639481/america-s-trade-gap-hit-a-record-163-billion-should-you-sell-your-s-p-500-fund/2026-12-29"
-    },
-    {
-      "title": "Wall Street Sees a Fifth Straight Up Year for the S&P 500. The Last Fifth Year Was 2007",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/wall-street-sees-a-fifth-straight-up-year-for-the-sp-500-the-last-fifth-year-was-2007/"
     }
   ],
   "strong_momentum": [],
