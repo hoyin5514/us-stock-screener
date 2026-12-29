@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 06:33:02 HKT",
-  "updated_at_et": "2026-12-29 17:33:02 ET",
+  "updated_at_hkt": "2026-12-30 07:32:51 HKT",
+  "updated_at_et": "2026-12-29 18:32:51 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,16 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 86.92,
-      "change_pct": -3.58
+      "price": 86.91,
+      "change_pct": -3.59
     }
   },
   "news": [
+    {
+      "title": "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini —  NVDA, GOOG, SBUX, SPCX, COIN In Focus",
+      "source": "Stocktwits",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-most-in-a-week-after-cyberattack-targets-google-s-gemini-nvda-goog-sbux-spcx-coin-in-focus/cNdDIwbRafX"
+    },
     {
       "title": "The S&P 500 Curse? 2026’s New Members Are Down 6% on Average",
       "source": "24/7 Wall St.",
@@ -80,11 +85,6 @@
       "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/"
-    },
-    {
-      "title": "VIX Today: What Wall Street’s Fear Gauge Is Telling Investors Before the Opening Bell",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/vix-today-what-wall-streets-fear-gauge-is-telling-investors-before-the-opening-bell/"
     }
   ],
   "strong_momentum": [],
