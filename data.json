@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 21:57:05 HKT",
-  "updated_at_et": "2026-12-29 08:57:05 ET",
+  "updated_at_hkt": "2026-12-29 22:17:48 HKT",
+  "updated_at_et": "2026-12-29 09:17:48 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -26,13 +26,13 @@
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.07,
-      "change_pct": 0.64
+      "price": 5.06,
+      "change_pct": 0.48
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 87.84,
-      "change_pct": -2.56
+      "price": 88.15,
+      "change_pct": -2.22
     }
   },
   "news": [
@@ -45,6 +45,11 @@
       "title": "4 S&P 500 Healthcare Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/4-sp-500-healthcare-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/"
+    },
+    {
+      "title": "7 ETF Investment Themes Likely to Prevail in 2027",
+      "source": "Zacks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/7-etf-investment-themes-likely-130000473.html"
     },
     {
       "title": "Selling $500,000 Of Nvidia: Is Waiting Until January Worth $2,700?",
@@ -80,11 +85,6 @@
       "title": "S&P 500, Nasdaq Futures Slip As Geopolitics Take Centerstage —  BE, NVDA, ASML, AAPL, IONQ In Focus",
       "source": "Stocktwits",
       "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-slip-as-geopolitics-take-centerstage-be-nvda-asml-aapl-ionq-in-focus/cNdwBrIRaaS"
-    },
-    {
-      "title": "Home Depot or Lowe’s? $1,000 in the Smaller Rival Came Out More Than $300 Ahead Over the Past Decade",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/28/home-depot-or-lowes-1000-in-the-smaller-rival-came-out-more-than-300-ahead-over-the-past-decade/"
     }
   ],
   "strong_momentum": [],
