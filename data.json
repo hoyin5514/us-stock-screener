@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-29 12:00:21 HKT",
-  "updated_at_et": "2026-12-28 23:00:21 ET",
+  "updated_at_hkt": "2026-12-29 14:22:30 HKT",
+  "updated_at_et": "2026-12-29 01:22:30 ET",
   "last_trade_date": "2026-12-28",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,8 +31,8 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 88.96,
-      "change_pct": -2.03
+      "price": 88.98,
+      "change_pct": -1.3
     }
   },
   "news": [
@@ -67,6 +67,11 @@
       "url": "https://www.trefis.com/stock/spy/articles/639210/the-us-struck-cuba-stocks-rose-in-the-week-after-11-of-16-past-strikes/2026-12-28"
     },
     {
+      "title": "Nvidia Stock Held Steady After The Cuba Strike. The Bigger Risk Is China, 10% Of Its Sales",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/nvda/articles/639217/nvidia-stock-fell-after-the-cuba-strike-the-bigger-risk-is-china-10-of-its-sales/2026-12-28"
+    },
+    {
       "title": "This Strategy Beat the Market by Almost 2-to-1 in 2026. Here’s Why You Shouldn’t Use It.",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/etf/2026/12/28/this-strategy-beat-the-market-by-almost-2-to-1-in-2026-heres-why-you-shouldnt-use-it/"
@@ -80,11 +85,6 @@
       "title": "3 Things To Watch This Week: A $5,600 Nvidia Tax Break, Taiwan And The Fed",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/638899/3-things-to-watch-this-week-a-5-600-nvidia-tax-break-taiwan-and-the-fed/2026-12-28"
-    },
-    {
-      "title": "Forget Palantir and Nvidia: Comfort Systems Beat Every S&P 500 Stock Over 5 Years",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/28/forget-palantir-and-nvidia-comfort-systems-beat-every-sp-500-stock-over-5-years/"
     }
   ],
   "strong_momentum": [],
