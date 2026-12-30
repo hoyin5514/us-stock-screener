@@ -1,36 +1,51 @@
 {
-  "updated_at_hkt": "2026-12-30 23:45:48 HKT",
-  "updated_at_et": "2026-12-30 10:45:48 ET",
+  "updated_at_hkt": "2026-12-31 00:43:42 HKT",
+  "updated_at_et": "2026-12-30 11:43:42 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 733.61,
-      "change_pct": -0.36
+      "price": 731.81,
+      "change_pct": -0.61
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 672.77,
-      "change_pct": -0.29
+      "price": 671.26,
+      "change_pct": -0.51
     },
     "dia": {
       "symbol": "DIA",
-      "price": 501.45,
-      "change_pct": -0.47
+      "price": 500.44,
+      "change_pct": -0.67
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 263.89,
-      "change_pct": -1.01
+      "price": 262.85,
+      "change_pct": -1.4
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.06,
-      "change_pct": 0.0
+      "price": 5.07,
+      "change_pct": 0.04
     }
   },
   "news": [
+    {
+      "title": "Hormel Is The Second Highest-Yielding Dividend Aristocrat: Here’s What $5,000 Invested 10 Years Ago Is Worth Now",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/30/hormel-is-the-second-highest-yielding-dividend-aristocrat-heres-what-5000-invested-10-years-ago-is-worth-now/"
+    },
+    {
+      "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
+      "source": "Stocktwits",
+      "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-market-santa-rally-hopes-struggle-ahead-of-fed-minutes-bitcoin-tracks-first-gain-in-5-sessions-oil-falls-on-high-inventory-build/cNdzd70RaQA"
+    },
+    {
+      "title": "The Saudi Prince Who Got Rich on Citi Is Selling Citi Stock",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/30/the-saudi-prince-who-got-rich-on-citi-is-selling-citi-stock/"
+    },
     {
       "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
       "source": "24/7 Wall St.",
@@ -65,21 +80,6 @@
       "title": "$1 Million In SPY Since 2003: Held, $11.8M. Sold After Weak Januaries, $4.3M",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/638196/1-million-in-spy-since-2003-held-11-8m-sold-after-weak-januaries-4-3m/2026-12-29"
-    },
-    {
-      "title": "Same Cash For 10 Years: Dividend Fund SCHD Left $434,000 Less Than An S&P 500 Fund",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/schd/articles/638555/schd-or-an-s-p-500-fund-for-10-years-of-income/2026-12-30"
-    },
-    {
-      "title": "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/nvidia-stock-is-still-down-25-in-2026-and-now-its-distributors-are-seeing-cancellations/"
-    },
-    {
-      "title": "Buy, Sell Or Hold Lowe's Stock At $220?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/low/articles/639888/buy-sell-or-hold-lowe-s-stock-at-220/2026-12-30"
     }
   ],
   "strong_momentum": [],
