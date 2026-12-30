@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 19:39:54 HKT",
-  "updated_at_et": "2026-12-30 06:39:54 ET",
+  "updated_at_hkt": "2026-12-30 20:49:53 HKT",
+  "updated_at_et": "2026-12-30 07:49:53 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,21 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 85.18,
-      "change_pct": -4.69
+      "price": 85.19,
+      "change_pct": -4.68
     }
   },
   "news": [
+    {
+      "title": "The S&P 500 and the Dow Just Flashed Death Crosses on the Same Day",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/30/the-sp-500-and-the-dow-just-flashed-death-crosses-on-the-same-day/"
+    },
+    {
+      "title": "Jobs Fell 6,000. Sell Stocks If They Fall Again?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638824/jobs-fell-6-000-sell-stocks-if-they-fall-again/2026-12-30"
+    },
     {
       "title": "SCHD Beat the S&P 500 in 2026. Can It Do It Again in 2027?",
       "source": "24/7 Wall St.",
@@ -75,16 +85,6 @@
       "title": "Elliott Wanted to Break Up Phillips 66. The Stock Has More Than Doubled Since",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/elliott-wanted-to-break-up-phillips-66-the-stock-has-more-than-doubled-since/"
-    },
-    {
-      "title": "Merck's Cancer Drug Loses Its Patent In 2028. Sell?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/mrk/articles/638637/merck-s-cancer-drug-loses-its-patent-in-2028-sell/2026-12-29"
-    },
-    {
-      "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/mercadolibre-stock-is-42-off-its-high-and-an-insider-is-buying/"
     }
   ],
   "strong_momentum": [],
