@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 21:56:08 HKT",
-  "updated_at_et": "2026-12-30 08:56:08 ET",
+  "updated_at_hkt": "2026-12-30 22:21:18 HKT",
+  "updated_at_et": "2026-12-30 09:21:18 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -26,16 +26,21 @@
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.09,
-      "change_pct": 0.49
+      "price": 5.08,
+      "change_pct": 0.3
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 85.37,
-      "change_pct": -4.48
+      "price": 85.4,
+      "change_pct": -4.44
     }
   },
   "news": [
+    {
+      "title": "Same Cash For 10 Years: Dividend Fund SCHD Left $434,000 Less Than An S&P 500 Fund",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/schd/articles/638555/schd-or-an-s-p-500-fund-for-10-years-of-income/2026-12-30"
+    },
     {
       "title": "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
       "source": "24/7 Wall St.",
@@ -45,6 +50,11 @@
       "title": "Buy, Sell Or Hold Lowe's Stock At $220?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/low/articles/639888/buy-sell-or-hold-lowe-s-stock-at-220/2026-12-30"
+    },
+    {
+      "title": "5 Best-Performing Country ETFs of Q4 2026",
+      "source": "Zacks",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/5-best-performing-country-etfs-130000150.html"
     },
     {
       "title": "The S&P 500 and the Dow Just Flashed Death Crosses on the Same Day",
@@ -75,16 +85,6 @@
       "title": "The S&P 500 Curse? 2026’s New Members Are Down 6% on Average",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/the-sp-500-curse-2026s-new-members-are-down-6-on-average/"
-    },
-    {
-      "title": "How Long Can a Comeback Take? $1,000 in Harley-Davidson From 2006 Is Still Worth Less Than $800 After a More Than 50% Rally This Year",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/how-long-can-a-comeback-take-1000-in-harley-davidson-from-2006-is-still-worth-less-than-800-after-a-more-than-50-rally-this-year/"
-    },
-    {
-      "title": "Microsoft Turned $1,000 Into More Than $7,300 in 10 Years Before Counting Dividends",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/29/microsoft-turned-1000-into-more-than-7300-in-10-years-before-counting-dividends/"
     }
   ],
   "strong_momentum": [],
