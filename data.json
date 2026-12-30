@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 17:47:54 HKT",
-  "updated_at_et": "2026-12-30 04:47:54 ET",
+  "updated_at_hkt": "2026-12-30 18:44:16 HKT",
+  "updated_at_et": "2026-12-30 05:44:16 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,11 +31,16 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 85.85,
-      "change_pct": -3.94
+      "price": 85.47,
+      "change_pct": -4.36
     }
   },
   "news": [
+    {
+      "title": "SCHD Beat the S&P 500 in 2026. Can It Do It Again in 2027?",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/etf/2026/12/30/schd-beat-the-sp-500-in-2026-can-it-do-it-again-in-2027/"
+    },
     {
       "title": "Jim Cramer Sees Weeks of ‘Purgatory’ for Stocks After Death Cross Hits S&P 500 and Dow",
       "source": "Benzinga",
@@ -80,11 +85,6 @@
       "title": "MercadoLibre Stock Is 42% Off Its High, and an Insider Is Buying",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/29/mercadolibre-stock-is-42-off-its-high-and-an-insider-is-buying/"
-    },
-    {
-      "title": "Case-Shiller Moderates, and Notes on Export Controls Act",
-      "source": "Zacks",
-      "url": "https://finance.yahoo.com/real-estate/articles/case-shiller-moderates-notes-export-143300409.html"
     }
   ],
   "strong_momentum": [],
