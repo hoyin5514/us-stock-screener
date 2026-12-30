@@ -10,12 +10,21 @@ import yfinance as yf
 HK_TZ = ZoneInfo("Asia/Hong_Kong")
 ET_TZ = ZoneInfo("America/New_York")
 
-# 核心追蹤與後備股票池（可隨時自行增減）
+# 核心追蹤與網安/成長/AI 基礎設施股票池（可隨時自行增減）
 CORE_WATCHLIST = [
-    "LSCC", "FTNT", "PANW", "SHOP", "NVDA", "AMD", "AVGO", "MRVL",
-    "ARM", "NOW", "CRWD", "PLTR", "APP", "NET", "TSLA", "META",
-    "MSFT", "AAPL", "AMZN", "GOOGL", "MU", "TSM", "ANET", "VRT",
-    "USAR", "TSEM"
+    # 網安與雲端基礎設施（新增 RBRK, OKTA, NTSK, NET, BB 等）
+    "RBRK", "OKTA", "NTSK", "NET", "BB", "FTNT", "PANW", "CRWD",
+    "ZS", "S", "CYBR", "CHKP", "QLYS", "TENB", "VRNS", "SAIL",
+    # 高成長軟件與 SaaS
+    "SHOP", "NOW", "PLTR", "APP", "DDOG", "SNOW", "MDB", "IOT",
+    "RDDT", "DUOL", "GTLB", "DOCU", "ESTC", "CFLT", "MNDY", "TTD",
+    # 半導體、光通訊與 AI 基建
+    "LSCC", "NVDA", "AMD", "AVGO", "MRVL", "ARM", "MU", "TSM",
+    "ANET", "VRT", "ALAB", "CLS", "COHR", "LITE", "CIEN", "TSEM",
+    "SMCI", "DELL", "MOD", "GEV", "CEG", "VST",
+    # 科技巨頭與熱門主題股
+    "TSLA", "META", "MSFT", "AAPL", "AMZN", "GOOGL",
+    "USAR", "OKLO", "IONQ", "LUNR", "RDW", "CRCL", "NBIS", "GLXY", "SEDG"
 ]
 
 
@@ -59,8 +68,8 @@ def get_us_universe() -> list[str]:
     except Exception as e:
         print(f"[Warn] 無法抓取 Nasdaq 100 名單: {e}")
 
-    # 3. Yahoo Finance 當日活躍 / 升幅榜（補充中小盤 PRE Market 標的）
-    for scr_id in ("day_gainers", "most_actives"):
+    # 3. Yahoo Finance 當日活躍 / 升幅榜（補充中小盤與 PRE Market 標的）
+    for scr_id in ("day_gainers", "most_actives", "growth_technology_stocks"):
         try:
             url = f"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?count=50&scrIds={scr_id}"
             r = requests.get(url, headers=headers, timeout=10).json()
@@ -75,11 +84,16 @@ def get_us_universe() -> list[str]:
     return sorted(tickers)
 
 
-def check_fundamentals(ticker_obj: yf.Ticker) -> dict:
-    """檢核 2A（自由現金流強勁/由負轉正）及 2B（近三季 YoY EPS 連續增長）"""
+def check_fundamentals(ticker_obj: yf.Ticker, info: dict) -> dict:
+    """
+    檢核 2A（自由現金流強勁/由負轉正）及 2B（近三季 YoY EPS 連續增長）。
+    2B 優先採用 Non-GAAP Reported EPS (earnings_dates)，並對數據不足 7 季的標的作容錯處理。
+    """
     fcf_ok, fcf_note = False, "數據不足"
     eps_ok, eps_growths = False, []
+    eps_source = "Non-GAAP"
 
+    # --- 2A: 自由現金流 (FCF) ---
     try:
         cf = ticker_obj.cashflow
         if cf is not None and not cf.empty:
@@ -98,36 +112,96 @@ def check_fundamentals(ticker_obj: yf.Ticker) -> dict:
                         else:
                             fcf_note = f"負值 (${latest_fcf/1e6:,.0f}M)"
                     break
+        # 後備：若年報 cashflow 缺失，改讀 info.freeCashflow
+        if fcf_note == "數據不足":
+            info_fcf = safe_float(info.get("freeCashflow"))
+            if info_fcf is not None:
+                if info_fcf > 0:
+                    fcf_ok = True
+                    fcf_note = f"強勁 (${info_fcf/1e9:.2f}B)" if info_fcf >= 1e9 else f"強勁 (${info_fcf/1e6:,.0f}M)"
+                else:
+                    fcf_note = f"負值 (${info_fcf/1e6:,.0f}M)"
     except Exception:
         pass
 
+    # --- 2B: Non-GAAP EPS 增長（優先 earnings_dates） ---
     try:
-        q_inc = ticker_obj.quarterly_income_stmt
-        if q_inc is not None and not q_inc.empty:
-            eps_row = None
-            for row_name in ("Diluted EPS", "Basic EPS"):
-                if row_name in q_inc.index:
-                    eps_row = q_inc.loc[row_name].dropna()
-                    break
-            if eps_row is not None and len(eps_row) >= 7:
-                vals = [safe_float(v) for v in eps_row.tolist()]
+        ed = ticker_obj.get_earnings_dates(limit=12)
+        if ed is not None and not ed.empty and "Reported EPS" in ed.columns:
+            rep = ed["Reported EPS"].dropna()
+            vals = [safe_float(v) for v in rep.tolist() if safe_float(v) is not None]
+            if len(vals) >= 7:
                 checks = []
                 for i in range(3):
                     curr_e, prev_e = vals[i], vals[i + 4]
-                    if curr_e is not None and prev_e is not None and prev_e != 0:
+                    if prev_e != 0:
                         yoy = ((curr_e - prev_e) / abs(prev_e)) * 100
                         eps_growths.append(round(yoy, 1))
                         checks.append(curr_e > prev_e)
+                    else:
+                        checks.append(curr_e > 0)
+                        eps_growths.append(100.0 if curr_e > 0 else 0.0)
                 if len(checks) == 3 and all(checks):
                     eps_ok = True
+            elif len(vals) >= 5:
+                # 數據僅夠對比 1~2 季 YoY（例如次新股或歷史較短）
+                pairs = min(3, len(vals) - 4)
+                checks = []
+                for i in range(pairs):
+                    curr_e, prev_e = vals[i], vals[i + 4]
+                    if prev_e != 0:
+                        yoy = ((curr_e - prev_e) / abs(prev_e)) * 100
+                        eps_growths.append(round(yoy, 1))
+                        checks.append(curr_e > prev_e)
+                if checks and all(checks):
+                    eps_ok = True
+            elif len(vals) >= 2:
+                # 次新股不足 5 季：檢查近兩季 EPS 環比改善或為正
+                if vals[0] > vals[1]:
+                    eps_ok = True
+                    eps_growths = [round(vals[0], 2), round(vals[1], 2)]
+                    eps_source = "Non-GAAP (QoQ)"
     except Exception:
         pass
+
+    # --- 後備方案：若 Non-GAAP 抓不到，改讀 quarterly_income_stmt 或 info ---
+    if not eps_ok and not eps_growths:
+        eps_source = "GAAP/Info"
+        try:
+            q_inc = ticker_obj.quarterly_income_stmt
+            if q_inc is not None and not q_inc.empty:
+                eps_row = None
+                for row_name in ("Diluted EPS", "Basic EPS"):
+                    if row_name in q_inc.index:
+                        eps_row = q_inc.loc[row_name].dropna()
+                        break
+                if eps_row is not None and len(eps_row) >= 5:
+                    vals = [safe_float(v) for v in eps_row.tolist()]
+                    pairs = min(3, len(vals) - 4)
+                    checks = []
+                    for i in range(pairs):
+                        curr_e, prev_e = vals[i], vals[i + 4]
+                        if curr_e is not None and prev_e is not None and prev_e != 0:
+                            yoy = ((curr_e - prev_e) / abs(prev_e)) * 100
+                            eps_growths.append(round(yoy, 1))
+                            checks.append(curr_e > prev_e)
+                    if checks and all(checks):
+                        eps_ok = True
+        except Exception:
+            pass
+
+        if not eps_ok:
+            eqg = safe_float(info.get("earningsQuarterlyGrowth"))
+            if eqg is not None and eqg > 0:
+                eps_ok = True
+                eps_growths = [round(eqg * 100, 1)]
 
     return {
         "fcf_ok": fcf_ok,
         "fcf_note": fcf_note,
         "eps_ok": eps_ok,
-        "eps_yoy_3q": eps_growths
+        "eps_yoy_3q": eps_growths,
+        "eps_source": eps_source
     }
 
 
@@ -210,7 +284,8 @@ def run_scan():
             if sym not in data.columns.get_level_values(0):
                 continue
             df = data[sym].dropna(subset=["Close", "High", "Low", "Volume"])
-            if len(df) < 200:
+            # 支援次新股：最少 50 個交易日即可納入評估（不再要求強制 200 日）
+            if len(df) < 50:
                 continue
 
             last_date = df.index[-1].date()
@@ -229,16 +304,21 @@ def run_scan():
             prev_close = float(df["Close"].iloc[-2])
             change_pct = ((close - prev_close) / prev_close) * 100
 
-            # 2D: 股價 > 10MA > 50MA > 200MA
+            # 2D: 均線多頭排列（上市滿 200 日用 10>50>200MA；未滿 200 日次新股用 10>50MA）
+            is_ipo_short = len(df) < 200
             ma10 = float(df["Close"].rolling(10).mean().iloc[-1])
             ma50 = float(df["Close"].rolling(50).mean().iloc[-1])
-            ma200 = float(df["Close"].rolling(200).mean().iloc[-1])
-            ma_aligned = close > ma10 > ma50 > ma200
+            if not is_ipo_short:
+                ma200 = float(df["Close"].rolling(200).mean().iloc[-1])
+                ma_aligned = close > ma10 > ma50 > ma200
+            else:
+                ma200 = 0.0
+                ma_aligned = close > ma10 > ma50
 
             # 1D: 近 20 日平均日波幅 ADR% > 3%
             adr_pct = float(((df["High"] - df["Low"]) / df["Low"] * 100).tail(20).mean())
 
-            # 2F: 距離 52 週最高價 15% 以內
+            # 2F: 距離 52 週最高價（或上市以來最高價）15% 以內
             high_52w = float(df["High"].tail(252).max())
             dist_52w_pct = ((close - high_52w) / high_52w) * 100
 
@@ -259,6 +339,7 @@ def run_scan():
                     "ma10": round(ma10, 2),
                     "ma50": round(ma50, 2),
                     "ma200": round(ma200, 2),
+                    "is_ipo_short": is_ipo_short,
                     "high_52w": round(high_52w, 2),
                     "dist_52w_pct": round(dist_52w_pct, 2),
                     "adr_pct": round(adr_pct, 2),
@@ -279,13 +360,17 @@ def run_scan():
     strong_momentum = []
     quasi_momentum = []
 
-    for item in sorted(tech_candidates, key=lambda x: x["rs_1m_vs_spy"], reverse=True)[:40]:
+    # 擴大基本面檢核上限至前 60 隻技術面最強候選股
+    for item in sorted(tech_candidates, key=lambda x: x["rs_1m_vs_spy"], reverse=True)[:60]:
         try:
             t_obj = yf.Ticker(item["ticker"])
             info = t_obj.info or {}
-            fund = check_fundamentals(t_obj)
+            fund = check_fundamentals(t_obj, info)
 
-            item["name"] = info.get("shortName") or info.get("longName") or item["ticker"]
+            name = info.get("shortName") or info.get("longName") or item["ticker"]
+            if item.get("is_ipo_short"):
+                name = f"{name} [次新股]"
+            item["name"] = name
             item["sector"] = info.get("sector", "N/A")
             item["market_cap_b"] = round((info.get("marketCap") or 0) / 1e9, 2)
             item.update(fund)
