@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-30 10:50:08 HKT",
-  "updated_at_et": "2026-12-29 21:50:08 ET",
+  "updated_at_hkt": "2026-12-30 11:50:21 HKT",
+  "updated_at_et": "2026-12-29 22:50:21 ET",
   "last_trade_date": "2026-12-29",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,8 +31,8 @@
     },
     "brent": {
       "symbol": "BZ=F",
-      "price": 86.3,
-      "change_pct": -4.27
+      "price": 86.42,
+      "change_pct": -4.14
     }
   },
   "news": [
