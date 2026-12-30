@@ -1,41 +1,56 @@
 {
-  "updated_at_hkt": "2026-12-30 22:50:56 HKT",
-  "updated_at_et": "2026-12-30 09:50:56 ET",
+  "updated_at_hkt": "2026-12-30 23:45:48 HKT",
+  "updated_at_et": "2026-12-30 10:45:48 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
     "spy": {
       "symbol": "SPY",
-      "price": 736.41,
-      "change_pct": 0.02
+      "price": 733.61,
+      "change_pct": -0.36
     },
     "qqq": {
       "symbol": "QQQ",
-      "price": 676.91,
-      "change_pct": 0.32
+      "price": 672.77,
+      "change_pct": -0.29
     },
     "dia": {
       "symbol": "DIA",
-      "price": 503.49,
-      "change_pct": -0.06
+      "price": 501.45,
+      "change_pct": -0.47
     },
     "iwm": {
       "symbol": "IWM",
-      "price": 265.77,
-      "change_pct": -0.3
+      "price": 263.89,
+      "change_pct": -1.01
     },
     "us10y": {
       "symbol": "^TNX",
       "price": 5.06,
-      "change_pct": -0.04
-    },
-    "brent": {
-      "symbol": "BZ=F",
-      "price": 84.89,
-      "change_pct": -5.01
+      "change_pct": 0.0
     }
   },
   "news": [
+    {
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus This Morning",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/30/stock-market-today-dow-sp-500-and-nasdaq-in-focus-this-morning/"
+    },
+    {
+      "title": "Should You Wait For The Fed Before Buying Stocks? A Month’s Wait Cost $1,460 Per $100,000",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/637992/should-you-wait-for-the-fed-before-buying-stocks-a-month-s-wait-cost-1-460-per-100-000/2026-12-30"
+    },
+    {
+      "title": "Trainers Earn $47,160. NFL Stars Earn Millions. Will AI Split Office Pay Too?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638881/trainers-earn-47-160-nfl-stars-earn-millions-will-ai-split-office-pay-too/2026-12-30"
+    },
+    {
+      "title": "3 Ways AI Could Change Our Minds By 2040. Which Is Likely?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638887/3-ways-ai-could-change-our-minds-by-2040-which-is-likely/2026-12-30"
+    },
     {
       "title": "Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Wednesday Ahead of FOMC Meeting Minutes",
       "source": "MT Newswires",
@@ -65,26 +80,6 @@
       "title": "Buy, Sell Or Hold Lowe's Stock At $220?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/low/articles/639888/buy-sell-or-hold-lowe-s-stock-at-220/2026-12-30"
-    },
-    {
-      "title": "5 Best-Performing Country ETFs of Q4 2026",
-      "source": "Zacks",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/5-best-performing-country-etfs-130000150.html"
-    },
-    {
-      "title": "The S&P 500 and the Dow Just Flashed Death Crosses on the Same Day",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/the-sp-500-and-the-dow-just-flashed-death-crosses-on-the-same-day/"
-    },
-    {
-      "title": "Jobs Fell 6,000. Sell Stocks If They Fall Again?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638824/jobs-fell-6-000-sell-stocks-if-they-fall-again/2026-12-30"
-    },
-    {
-      "title": "SCHD Beat the S&P 500 in 2026. Can It Do It Again in 2027?",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/etf/2026/12/30/schd-beat-the-sp-500-in-2026-can-it-do-it-again-in-2027/"
     }
   ],
   "strong_momentum": [],
