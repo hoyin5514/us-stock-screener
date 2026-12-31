@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 19:42:44 HKT",
-  "updated_at_et": "2026-12-31 06:42:44 ET",
+  "updated_at_hkt": "2026-12-31 20:49:46 HKT",
+  "updated_at_et": "2026-12-31 07:49:46 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,21 @@
     }
   },
   "news": [
+    {
+      "title": "Google AI Breach Echoes SolarWinds. Here’s What Cybersecurity Stocks Did in the Year After.",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/31/google-ai-breach-echoes-solarwinds-heres-what-cybersecurity-stocks-did-in-the-year-after/"
+    },
+    {
+      "title": "Google Stock At $282: What If Search Keeps Slowing?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/googl/articles/640359/google-stock-at-286-what-if-search-keeps-slowing/2026-12-31"
+    },
+    {
+      "title": "2 Silver ETFs to Watch for Outsized Volume in Trading",
+      "source": "Zacks",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/2-silver-etfs-watch-outsized-113100126.html"
+    },
     {
       "title": "Nvidia Stock Fell 27%. Is It Time To Sell?",
       "source": "Trefis",
@@ -65,21 +80,6 @@
       "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/638875/money-mistakes-are-rarest-at-53-how-do-you-stay-sharp/2026-12-30"
-    },
-    {
-      "title": "The 10-Year Treasury Yield Is Above 5% and Morgan Stanley Has a Warning for Stock Investors",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/the-10-year-treasury-yield-is-above-5-and-morgan-stanley-has-a-warning-for-stock-investors/"
-    },
-    {
-      "title": "Eaton Has a $20 Billion Backlog and Its Worst Quarter in a Decade",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/eaton-has-a-20-billion-backlog-and-its-worst-quarter-in-a-decade/"
-    },
-    {
-      "title": "4 S&P 500 Consumer Staples Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/4-sp-500-consumer-staples-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/"
     }
   ],
   "strong_momentum": [
@@ -262,9 +262,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "strong"
     },
     {
@@ -821,99 +822,6 @@
         51.6,
         40.6,
         24.3
-      ],
-      "eps_source": "Non-GAAP",
-      "tier": "strong"
-    },
-    {
-      "ticker": "AVPT",
-      "price": 22.04,
-      "change_pct": 13.49,
-      "ma10": 19.31,
-      "ma50": 17.51,
-      "ma200": 13.24,
-      "is_ipo_short": false,
-      "high_52w": 22.74,
-      "dist_52w_pct": -3.08,
-      "adr_pct": 3.88,
-      "dollar_vol_m": 167.0,
-      "vol_ratio": 2.46,
-      "vol_ok": true,
-      "witching_vol_skipped": false,
-      "rs_1m_vs_spy": 22.51,
-      "ret_1m": 21.23,
-      "history_60d": [
-        14.59,
-        14.28,
-        14.41,
-        14.63,
-        14.57,
-        14.53,
-        14.0,
-        14.87,
-        14.33,
-        14.74,
-        15.23,
-        15.72,
-        16.08,
-        16.51,
-        16.85,
-        16.46,
-        17.2,
-        17.35,
-        17.09,
-        16.71,
-        16.44,
-        16.9,
-        16.42,
-        16.55,
-        16.81,
-        16.89,
-        16.55,
-        16.38,
-        16.55,
-        16.42,
-        15.79,
-        16.39,
-        16.94,
-        16.49,
-        16.83,
-        17.07,
-        17.3,
-        17.73,
-        17.67,
-        18.18,
-        18.09,
-        18.66,
-        18.73,
-        18.08,
-        18.91,
-        18.3,
-        17.36,
-        17.61,
-        17.55,
-        17.79,
-        18.63,
-        18.46,
-        19.29,
-        19.11,
-        19.16,
-        19.04,
-        19.0,
-        18.97,
-        19.42,
-        22.04
-      ],
-      "name": "AvePoint, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 4.63,
-      "fcf_ok": true,
-      "fcf_note": "強勁 ($80M)",
-      "eps_ok": true,
-      "eps_yoy_3q": [
-        8.3,
-        333.3,
-        100.0
       ],
       "eps_source": "Non-GAAP",
       "tier": "strong"
@@ -2029,9 +1937,9 @@
       "fcf_note": "強勁 ($1.87B)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        38.5,
-        66.5,
-        25.9
+        83.2,
+        25.9,
+        11.0
       ],
       "eps_source": "Non-GAAP",
       "tier": "quasi"
@@ -2229,20 +2137,9 @@
       "name": "Strategy Inc",
       "market_cap_b": 27.5,
       "prev_close": 62.42,
-      "pre_market_price": 66.96,
-      "gap_pct": 7.27,
+      "pre_market_price": 66.67,
+      "gap_pct": 6.8,
       "prev_dollar_vol_m": 1593.7,
-      "track": "中大型股 ≥5%",
-      "witching_fallback_used": false
-    },
-    {
-      "ticker": "RBRK",
-      "name": "Rubrik, Inc.",
-      "market_cap_b": 34.43,
-      "prev_close": 164.62,
-      "pre_market_price": 173.88,
-      "gap_pct": 5.63,
-      "prev_dollar_vol_m": 1208.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
     }
