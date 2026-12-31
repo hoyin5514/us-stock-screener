@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 21:57:00 HKT",
-  "updated_at_et": "2026-12-31 08:57:00 ET",
+  "updated_at_hkt": "2026-12-31 22:21:26 HKT",
+  "updated_at_et": "2026-12-31 09:21:26 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -26,11 +26,16 @@
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.14,
-      "change_pct": 1.74
+      "price": 5.15,
+      "change_pct": 1.82
     }
   },
   "news": [
+    {
+      "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
+      "source": "Motley Fool",
+      "url": "https://www.fool.com/investing/2026/12/31/sp-500-isnt-as-passive-as-most-investors-think-what-happens-behind-scenes/"
+    },
     {
       "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Thursday Amid Oil Surge",
       "source": "MT Newswires",
@@ -75,11 +80,6 @@
       "title": "The S&P 500 Is Ending 2026 5% Below Its Record. Should You Sell Before 2027?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/639884/the-s-p-500-is-ending-2026-5-below-its-record-should-you-sell-before-2027/2026-12-30"
-    },
-    {
-      "title": "Goldman Is Cutting Memory Stocks With One Hand and Calling Micron a Buy With the Other",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/goldman-is-cutting-memory-stocks-with-one-hand-and-calling-micron-a-buy-with-the-other/"
     }
   ],
   "strong_momentum": [
@@ -2229,8 +2229,8 @@
       "name": "Strategy Inc",
       "market_cap_b": 27.5,
       "prev_close": 62.42,
-      "pre_market_price": 66.25,
-      "gap_pct": 6.14,
+      "pre_market_price": 66.26,
+      "gap_pct": 6.15,
       "prev_dollar_vol_m": 1593.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
