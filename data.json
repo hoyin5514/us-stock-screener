@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 18:47:24 HKT",
-  "updated_at_et": "2026-12-31 05:47:24 ET",
+  "updated_at_hkt": "2026-12-31 19:42:44 HKT",
+  "updated_at_et": "2026-12-31 06:42:44 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,16 @@
     }
   },
   "news": [
+    {
+      "title": "Nvidia Stock Fell 27%. Is It Time To Sell?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/nvda/articles/638645/nvidia-stock-fell-24-while-sales-doubled-which-one-says-sell/2026-12-31"
+    },
+    {
+      "title": "Jim Cramer Has a 4-Word Investing Rule That Helped Nvidia Investors Capture an 800% Rally",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/12/31/jim-cramer-has-a-4-word-investing-rule-that-helped-nvidia-investors-capture-an-800-rally/"
+    },
     {
       "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
       "source": "Stocktwits",
@@ -70,16 +80,6 @@
       "title": "4 S&P 500 Consumer Staples Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/30/4-sp-500-consumer-staples-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/"
-    },
-    {
-      "title": "Hormel Is The Second Highest-Yielding Dividend Aristocrat: Here’s What $5,000 Invested 10 Years Ago Is Worth Now",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/hormel-is-the-second-highest-yielding-dividend-aristocrat-heres-what-5000-invested-10-years-ago-is-worth-now/"
-    },
-    {
-      "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
-      "source": "Stocktwits",
-      "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-market-santa-rally-hopes-struggle-ahead-of-fed-minutes-bitcoin-tracks-first-gain-in-5-sessions-oil-falls-on-high-inventory-build/cNdzd70RaQA"
     }
   ],
   "strong_momentum": [
@@ -262,10 +262,9 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        -0.01,
-        -0.06
+        90.0
       ],
-      "eps_source": "Non-GAAP (QoQ)",
+      "eps_source": "Non-GAAP",
       "tier": "strong"
     },
     {
@@ -2030,9 +2029,9 @@
       "fcf_note": "強勁 ($1.87B)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        83.2,
-        25.9,
-        11.0
+        38.5,
+        66.5,
+        25.9
       ],
       "eps_source": "Non-GAAP",
       "tier": "quasi"
@@ -2230,8 +2229,8 @@
       "name": "Strategy Inc",
       "market_cap_b": 27.5,
       "prev_close": 62.42,
-      "pre_market_price": 66.84,
-      "gap_pct": 7.08,
+      "pre_market_price": 66.96,
+      "gap_pct": 7.27,
       "prev_dollar_vol_m": 1593.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
@@ -2241,8 +2240,8 @@
       "name": "Rubrik, Inc.",
       "market_cap_b": 34.43,
       "prev_close": 164.62,
-      "pre_market_price": 174.25,
-      "gap_pct": 5.85,
+      "pre_market_price": 173.88,
+      "gap_pct": 5.63,
       "prev_dollar_vol_m": 1208.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
