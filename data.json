@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 20:49:46 HKT",
-  "updated_at_et": "2026-12-31 07:49:46 ET",
+  "updated_at_hkt": "2026-12-31 21:57:00 HKT",
+  "updated_at_et": "2026-12-31 08:57:00 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -26,11 +26,16 @@
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 5.06,
-      "change_pct": -0.16
+      "price": 5.14,
+      "change_pct": 1.74
     }
   },
   "news": [
+    {
+      "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Thursday Amid Oil Surge",
+      "source": "MT Newswires",
+      "url": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-equity-futures-132457833.html"
+    },
     {
       "title": "Google AI Breach Echoes SolarWinds. Here’s What Cybersecurity Stocks Did in the Year After.",
       "source": "24/7 Wall St.",
@@ -75,11 +80,6 @@
       "title": "Goldman Is Cutting Memory Stocks With One Hand and Calling Micron a Buy With the Other",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2026/12/30/goldman-is-cutting-memory-stocks-with-one-hand-and-calling-micron-a-buy-with-the-other/"
-    },
-    {
-      "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638875/money-mistakes-are-rarest-at-53-how-do-you-stay-sharp/2026-12-30"
     }
   ],
   "strong_momentum": [
@@ -262,10 +262,9 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        -0.01,
-        -0.06
+        90.0
       ],
-      "eps_source": "Non-GAAP (QoQ)",
+      "eps_source": "Non-GAAP",
       "tier": "strong"
     },
     {
@@ -822,6 +821,99 @@
         51.6,
         40.6,
         24.3
+      ],
+      "eps_source": "Non-GAAP",
+      "tier": "strong"
+    },
+    {
+      "ticker": "AVPT",
+      "price": 22.04,
+      "change_pct": 13.49,
+      "ma10": 19.31,
+      "ma50": 17.51,
+      "ma200": 13.24,
+      "is_ipo_short": false,
+      "high_52w": 22.74,
+      "dist_52w_pct": -3.08,
+      "adr_pct": 3.88,
+      "dollar_vol_m": 167.0,
+      "vol_ratio": 2.46,
+      "vol_ok": true,
+      "witching_vol_skipped": false,
+      "rs_1m_vs_spy": 22.51,
+      "ret_1m": 21.23,
+      "history_60d": [
+        14.59,
+        14.28,
+        14.41,
+        14.63,
+        14.57,
+        14.53,
+        14.0,
+        14.87,
+        14.33,
+        14.74,
+        15.23,
+        15.72,
+        16.08,
+        16.51,
+        16.85,
+        16.46,
+        17.2,
+        17.35,
+        17.09,
+        16.71,
+        16.44,
+        16.9,
+        16.42,
+        16.55,
+        16.81,
+        16.89,
+        16.55,
+        16.38,
+        16.55,
+        16.42,
+        15.79,
+        16.39,
+        16.94,
+        16.49,
+        16.83,
+        17.07,
+        17.3,
+        17.73,
+        17.67,
+        18.18,
+        18.09,
+        18.66,
+        18.73,
+        18.08,
+        18.91,
+        18.3,
+        17.36,
+        17.61,
+        17.55,
+        17.79,
+        18.63,
+        18.46,
+        19.29,
+        19.11,
+        19.16,
+        19.04,
+        19.0,
+        18.97,
+        19.42,
+        22.04
+      ],
+      "name": "AvePoint, Inc.",
+      "sector": "Technology",
+      "market_cap_b": 4.63,
+      "fcf_ok": true,
+      "fcf_note": "強勁 ($80M)",
+      "eps_ok": true,
+      "eps_yoy_3q": [
+        8.3,
+        333.3,
+        100.0
       ],
       "eps_source": "Non-GAAP",
       "tier": "strong"
@@ -1937,9 +2029,9 @@
       "fcf_note": "強勁 ($1.87B)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        83.2,
-        25.9,
-        11.0
+        38.5,
+        66.5,
+        25.9
       ],
       "eps_source": "Non-GAAP",
       "tier": "quasi"
@@ -2137,8 +2229,8 @@
       "name": "Strategy Inc",
       "market_cap_b": 27.5,
       "prev_close": 62.42,
-      "pre_market_price": 66.67,
-      "gap_pct": 6.8,
+      "pre_market_price": 66.25,
+      "gap_pct": 6.14,
       "prev_dollar_vol_m": 1593.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
