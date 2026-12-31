@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 17:49:12 HKT",
-  "updated_at_et": "2026-12-31 04:49:12 ET",
+  "updated_at_hkt": "2026-12-31 18:47:24 HKT",
+  "updated_at_et": "2026-12-31 05:47:24 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -2230,8 +2230,8 @@
       "name": "Strategy Inc",
       "market_cap_b": 27.5,
       "prev_close": 62.42,
-      "pre_market_price": 66.72,
-      "gap_pct": 6.89,
+      "pre_market_price": 66.84,
+      "gap_pct": 7.08,
       "prev_dollar_vol_m": 1593.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
@@ -2241,8 +2241,8 @@
       "name": "Rubrik, Inc.",
       "market_cap_b": 34.43,
       "prev_close": 164.62,
-      "pre_market_price": 173.3,
-      "gap_pct": 5.27,
+      "pre_market_price": 174.25,
+      "gap_pct": 5.85,
       "prev_dollar_vol_m": 1208.7,
       "track": "中大型股 ≥5%",
       "witching_fallback_used": false
