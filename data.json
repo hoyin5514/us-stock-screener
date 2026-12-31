@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 12:53:09 HKT",
-  "updated_at_et": "2026-12-30 23:53:09 ET",
+  "updated_at_hkt": "2026-12-31 13:50:59 HKT",
+  "updated_at_et": "2026-12-31 00:50:59 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -262,9 +262,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "strong"
     },
     {
@@ -2029,9 +2030,9 @@
       "fcf_note": "強勁 ($1.87B)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        38.5,
-        66.5,
-        25.9
+        83.2,
+        25.9,
+        11.0
       ],
       "eps_source": "Non-GAAP",
       "tier": "quasi"
