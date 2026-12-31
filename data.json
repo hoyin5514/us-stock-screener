@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2026-12-31 07:34:10 HKT",
-  "updated_at_et": "2026-12-30 18:34:10 ET",
+  "updated_at_hkt": "2026-12-31 08:49:58 HKT",
+  "updated_at_et": "2026-12-30 19:49:58 ET",
   "last_trade_date": "2026-12-30",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,11 @@
     }
   },
   "news": [
+    {
+      "title": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
+      "source": "Stocktwits",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-for-third-session-amid-broader-tech-weakness-while-fed-minutes-reveal-lingering-inflation-ant-uber-intc-nvda-spcx-in-focus/cNdzimRRaXP"
+    },
     {
       "title": "Baidu Stock Trades for Less Than Its Net Cash and Investments. Buy the Dip?",
       "source": "24/7 Wall St.",
@@ -75,11 +80,6 @@
       "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
       "source": "Stocktwits",
       "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-market-santa-rally-hopes-struggle-ahead-of-fed-minutes-bitcoin-tracks-first-gain-in-5-sessions-oil-falls-on-high-inventory-build/cNdzd70RaQA"
-    },
-    {
-      "title": "The Saudi Prince Who Got Rich on Citi Is Selling Citi Stock",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/30/the-saudi-prince-who-got-rich-on-citi-is-selling-citi-stock/"
     }
   ],
   "strong_momentum": [
@@ -91,8 +91,8 @@
       "ma50": 118.9,
       "ma200": 89.08,
       "is_ipo_short": false,
-      "high_52w": 167.1,
-      "dist_52w_pct": -1.48,
+      "high_52w": 167.15,
+      "dist_52w_pct": -1.51,
       "adr_pct": 7.04,
       "dollar_vol_m": 1206.0,
       "vol_ratio": 1.92,
@@ -262,9 +262,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "strong"
     },
     {
@@ -1207,8 +1208,8 @@
       "ma50": 109.28,
       "ma200": 107.5,
       "is_ipo_short": false,
-      "high_52w": 140.02,
-      "dist_52w_pct": -1.89,
+      "high_52w": 140.0,
+      "dist_52w_pct": -1.87,
       "adr_pct": 3.74,
       "dollar_vol_m": 3094.2,
       "vol_ratio": 0.89,
@@ -2029,9 +2030,9 @@
       "fcf_note": "強勁 ($1.87B)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        38.5,
-        66.5,
-        25.9
+        83.2,
+        25.9,
+        11.0
       ],
       "eps_source": "Non-GAAP",
       "tier": "quasi"
