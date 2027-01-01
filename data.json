@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-01 20:48:39 HKT",
-  "updated_at_et": "2027-01-01 07:48:39 ET",
+  "updated_at_hkt": "2027-01-01 21:54:20 HKT",
+  "updated_at_et": "2027-01-01 08:54:20 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -32,6 +32,36 @@
   },
   "news": [
     {
+      "title": "Stocks Rose Four Years Running. Should You Sell Some?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/640966/stocks-rose-four-years-running-should-you-sell-some/2027-01-01"
+    },
+    {
+      "title": "Death Cross: Should You Sell Your Stocks?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/640963/death-cross-should-you-sell-your-stocks/2027-01-01"
+    },
+    {
+      "title": "Should You Put 10% In Property Fund VNQ?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/vnq/articles/637809/put-10-of-1-million-in-property-fund-vnq-in-2004-you-d-be-492-000-behind-the-s-p-500/2027-01-01"
+    },
+    {
+      "title": "How Long Does $2 Million Last If AI Crashes?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638777/2-million-in-retirement-if-ai-crashes-and-prices-keep-rising-how-long-does-it-last/2027-01-01"
+    },
+    {
+      "title": "$100,000 To Invest: S&P 500 Fund Or Annuity?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/met/articles/629443/100-000-since-2000-737-000-in-an-s-p-500-fund-483-000-in-an-annuity/2027-01-01"
+    },
+    {
+      "title": "Pay Cash For A $50,000 Car, Or Borrow?",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/638821/pay-cash-for-a-50-000-car-or-borrow/2027-01-01"
+    },
+    {
       "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31"
@@ -50,36 +80,6 @@
       "title": "How the Mag 7 became the Lag 7 in 2026",
       "source": "Investing.com",
       "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html"
-    },
-    {
-      "title": "$20 Of 'Home Alone' Era Groceries Costs $48 Now",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638630/20-of-home-alone-era-groceries-costs-48-now/2026-12-31"
-    },
-    {
-      "title": "JetBlue and Frontier plunge over 11% as oil’s surge hits airline and cruise stocks",
-      "source": "Investing.com",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-frontier-plunge-over-11-192605435.html"
-    },
-    {
-      "title": "Trump Signs 15-Year U.S. Ban on Chinese Cars, yet BYD and NIO Stocks Show Little Stress",
-      "source": "TipRanks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/trump-signs-15-u-ban-190649589.html"
-    },
-    {
-      "title": "This Boring Dollar Fund Beat the S&P 500 in 2026",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/31/this-boring-dollar-fund-beat-the-sp-500-in-2026/"
-    },
-    {
-      "title": "The Fed Now Lists an AI Spending Pullback as a Risk to the Economy, and Nvidia Stock Is Down 27%",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/31/the-fed-now-lists-an-ai-spending-pullback-as-a-risk-to-the-economy-and-nvidia-stock-is-down-27/"
-    },
-    {
-      "title": "Bitcoin (BTC-USD) Today: What the Cryptocurrency’s Latest Rally Tells Investors They Should Watch Next",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2026/12/31/bitcoin-btc-usd-today-what-the-cryptocurrencys-latest-rally-tells-investors-they-should-watch-next/"
     }
   ],
   "strong_momentum": [
