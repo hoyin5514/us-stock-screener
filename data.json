@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-02 02:42:38 HKT",
-  "updated_at_et": "2027-01-01 13:42:38 ET",
+  "updated_at_hkt": "2027-01-02 03:41:39 HKT",
+  "updated_at_et": "2027-01-01 14:41:39 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -357,10 +357,9 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        -0.01,
-        -0.06
+        90.0
       ],
-      "eps_source": "Non-GAAP (QoQ)",
+      "eps_source": "Non-GAAP",
       "tier": "quasi"
     },
     {
