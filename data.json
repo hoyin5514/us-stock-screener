@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-02 01:35:05 HKT",
-  "updated_at_et": "2027-01-01 12:35:05 ET",
+  "updated_at_hkt": "2027-01-02 02:42:38 HKT",
+  "updated_at_et": "2027-01-01 13:42:38 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,16 @@
     }
   },
   "news": [
+    {
+      "title": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/safe-treasury-bonds-lost-more-than-cathie-woods-ark-fund-over-5-years/"
+    },
+    {
+      "title": "Five Brothers’ College Fund Was 20,000 Beanie Babies. Their Dad Spent About $100,000 on Them. Years After the Crash, They Were Still in the Garage",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/personal-finance/2027/01/01/five-brothers-college-fund-was-20000-beanie-babies-their-dad-spent-about-100000-on-them-years-after-the-crash-they-were-still-in-the-garage/"
+    },
     {
       "title": "Ten Winning Years in a Row Have Turned $1,000 in Eli Lilly Into More Than $18,000",
       "source": "24/7 Wall St.",
@@ -70,16 +80,6 @@
       "title": "Should You Put 10% In Property Fund VNQ?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/vnq/articles/637809/put-10-of-1-million-in-property-fund-vnq-in-2004-you-d-be-492-000-behind-the-s-p-500/2027-01-01"
-    },
-    {
-      "title": "How Long Does $2 Million Last If AI Crashes?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638777/2-million-in-retirement-if-ai-crashes-and-prices-keep-rising-how-long-does-it-last/2027-01-01"
-    },
-    {
-      "title": "$100,000 To Invest: S&P 500 Fund Or Annuity?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/met/articles/629443/100-000-since-2000-737-000-in-an-s-p-500-fund-483-000-in-an-annuity/2027-01-01"
     }
   ],
   "strong_momentum": [
