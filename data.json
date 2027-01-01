@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-02 05:32:20 HKT",
-  "updated_at_et": "2027-01-01 16:32:20 ET",
+  "updated_at_hkt": "2027-01-02 06:33:51 HKT",
+  "updated_at_et": "2027-01-01 17:33:51 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,16 @@
     }
   },
   "news": [
+    {
+      "title": "Laugh at the Shoes All You Want. $1,000 in Crocs a Decade Ago Is Now Worth More Than $17,000",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/laugh-at-the-shoes-all-you-want-1000-in-crocs-a-decade-ago-is-now-worth-more-than-17000/"
+    },
+    {
+      "title": "You’re About to Pull Out Your W-2s. $1,000 in H&R Block Five Years Ago Has More Than Doubled",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/youre-about-to-pull-out-your-w-2s-1000-in-hr-block-five-years-ago-has-more-than-doubled/"
+    },
     {
       "title": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
       "source": "24/7 Wall St.",
@@ -70,16 +80,6 @@
       "title": "Stocks Rose Four Years Running. Should You Sell Some?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/640966/stocks-rose-four-years-running-should-you-sell-some/2027-01-01"
-    },
-    {
-      "title": "Death Cross: Should You Sell Your Stocks?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/640963/death-cross-should-you-sell-your-stocks/2027-01-01"
-    },
-    {
-      "title": "Should You Put 10% In Property Fund VNQ?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/vnq/articles/637809/put-10-of-1-million-in-property-fund-vnq-in-2004-you-d-be-492-000-behind-the-s-p-500/2027-01-01"
     }
   ],
   "strong_momentum": [
@@ -357,9 +357,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "quasi"
     },
     {
