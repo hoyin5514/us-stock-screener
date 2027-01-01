@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-01 22:47:37 HKT",
-  "updated_at_et": "2027-01-01 09:47:37 ET",
+  "updated_at_hkt": "2027-01-01 23:45:40 HKT",
+  "updated_at_et": "2027-01-01 10:45:40 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,16 @@
     }
   },
   "news": [
+    {
+      "title": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/apple-stock-is-beating-the-sp-500-by-12-points-since-tim-cook-stepped-down/"
+    },
+    {
+      "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-at-9-3-times-forward-earnings-and-wall-street-is-losing-interest/"
+    },
     {
       "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
       "source": "24/7 Wall St.",
@@ -70,16 +80,6 @@
       "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31"
-    },
-    {
-      "title": "AI Boom Or Bust? Plan $1 Million For Both",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638767/when-tech-stocks-fell-in-2022-stocks-vs-a-mix-with-treasuries-and-gold/2026-12-31"
-    },
-    {
-      "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31"
     }
   ],
   "strong_momentum": [
@@ -162,9 +162,9 @@
         164.62,
         167.97
       ],
-      "name": "Rubrik, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 35.13,
+      "name": "RBRK",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($238M)",
       "eps_ok": true,
@@ -255,9 +255,9 @@
         14.46,
         14.34
       ],
-      "name": "BlackBerry Limited",
-      "sector": "Technology",
-      "market_cap_b": 8.37,
+      "name": "BB",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($41M)",
       "eps_ok": true,
@@ -350,17 +350,16 @@
         44.88,
         43.72
       ],
-      "name": "Netskope, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 18.21,
+      "name": "NTSK",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        -0.01,
-        -0.06
+        90.0
       ],
-      "eps_source": "Non-GAAP (QoQ)",
+      "eps_source": "Non-GAAP",
       "tier": "quasi"
     },
     {
@@ -442,9 +441,9 @@
         214.82,
         213.67
       ],
-      "name": "Fortinet, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 156.99,
+      "name": "FTNT",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($2.23B)",
       "eps_ok": true,
@@ -535,9 +534,9 @@
         137.38,
         134.31
       ],
-      "name": "Cisco Systems, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 529.51,
+      "name": "CSCO",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($12.77B)",
       "eps_ok": true,
@@ -628,9 +627,9 @@
         522.92,
         514.17
       ],
-      "name": "Palo Alto Networks, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 422.13,
+      "name": "PANW",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($4.11B)",
       "eps_ok": true,
@@ -721,9 +720,9 @@
         417.01,
         410.41
       ],
-      "name": "Cloudflare, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 147.09,
+      "name": "NET",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($261M)",
       "eps_ok": true,
@@ -814,9 +813,9 @@
         62.28,
         61.83
       ],
-      "name": "Tenable Holdings, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 6.46,
+      "name": "TENB",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($250M)",
       "eps_ok": true,
@@ -907,9 +906,9 @@
         256.69,
         250.96
       ],
-      "name": "Qualys, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 8.76,
+      "name": "QLYS",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($304M)",
       "eps_ok": true,
@@ -1000,9 +999,9 @@
         254.05,
         248.97
       ],
-      "name": "Okta, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 43.56,
+      "name": "OKTA",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($863M)",
       "eps_ok": true,
@@ -1093,9 +1092,9 @@
         212.92,
         210.54
       ],
-      "name": "Palantir Technologies Inc.",
-      "sector": "Technology",
-      "market_cap_b": 507.3,
+      "name": "PLTR",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($2.10B)",
       "eps_ok": true,
@@ -1186,9 +1185,9 @@
         304.39,
         301.12
       ],
-      "name": "Zscaler, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 49.42,
+      "name": "ZS",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($779M)",
       "eps_ok": true,
@@ -1279,9 +1278,9 @@
         272.1,
         269.57
       ],
-      "name": "CrowdStrike Holdings, Inc.",
-      "sector": "Technology",
-      "market_cap_b": 277.82,
+      "name": "CRWD",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($1.24B)",
       "eps_ok": true,
@@ -1372,9 +1371,9 @@
         44.55,
         44.67
       ],
-      "name": "Samsara Inc.",
-      "sector": "Technology",
-      "market_cap_b": 26.24,
+      "name": "IOT",
+      "sector": "N/A",
+      "market_cap_b": 0.0,
       "fcf_ok": true,
       "fcf_note": "強勁 ($207M)",
       "eps_ok": true,
