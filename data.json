@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-01 07:31:21 HKT",
-  "updated_at_et": "2026-12-31 18:31:21 ET",
+  "updated_at_hkt": "2027-01-01 08:54:23 HKT",
+  "updated_at_et": "2026-12-31 19:54:23 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -1379,11 +1379,9 @@
       "fcf_note": "強勁 ($207M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        60.0,
-        66.7,
-        54.5
+        800.0
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "GAAP/Info",
       "tier": "quasi"
     }
   ],
