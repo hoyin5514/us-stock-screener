@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-01 22:17:55 HKT",
-  "updated_at_et": "2027-01-01 09:17:55 ET",
+  "updated_at_hkt": "2027-01-01 22:47:37 HKT",
+  "updated_at_et": "2027-01-01 09:47:37 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,11 @@
     }
   },
   "news": [
+    {
+      "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/"
+    },
     {
       "title": "Stocks Rose Four Years Running. Should You Sell Some?",
       "source": "Trefis",
@@ -75,11 +80,6 @@
       "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
       "source": "Trefis",
       "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31"
-    },
-    {
-      "title": "How the Mag 7 became the Lag 7 in 2026",
-      "source": "Investing.com",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html"
     }
   ],
   "strong_momentum": [
@@ -357,9 +357,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "quasi"
     },
     {
