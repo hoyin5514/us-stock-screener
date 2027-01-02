@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-02 19:29:22 HKT",
-  "updated_at_et": "2027-01-02 06:29:22 ET",
+  "updated_at_hkt": "2027-01-02 20:41:39 HKT",
+  "updated_at_et": "2027-01-02 07:41:39 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,11 @@
     }
   },
   "news": [
+    {
+      "title": "He Moves $600,000 Into an Annuity to Survive a Market Crash. Stocks Boom Instead, and He Misses $90,000 of the Ride",
+      "source": "24/7 Wall St.",
+      "url": "https://247wallst.com/personal-finance/2027/01/02/he-moves-600000-into-an-annuity-to-survive-a-market-crash-stocks-boom-instead-and-he-misses-90000-of-the-ride/"
+    },
     {
       "title": "Laugh at the Shoes All You Want. $1,000 in Crocs a Decade Ago Is Now Worth More Than $17,000",
       "source": "24/7 Wall St.",
@@ -75,11 +80,6 @@
       "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/"
-    },
-    {
-      "title": "Stocks Rose Four Years Running. Should You Sell Some?",
-      "source": "Trefis",
-      "url": "https://www.trefis.com/stock/spy/articles/640966/stocks-rose-four-years-running-should-you-sell-some/2027-01-01"
     }
   ],
   "strong_momentum": [
@@ -357,9 +357,10 @@
       "fcf_note": "由負轉正 ($12M)",
       "eps_ok": true,
       "eps_yoy_3q": [
-        90.0
+        -0.01,
+        -0.06
       ],
-      "eps_source": "Non-GAAP",
+      "eps_source": "Non-GAAP (QoQ)",
       "tier": "quasi"
     },
     {
