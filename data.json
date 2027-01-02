@@ -1,6 +1,6 @@
 {
-  "updated_at_hkt": "2027-01-02 21:43:39 HKT",
-  "updated_at_et": "2027-01-02 08:43:39 ET",
+  "updated_at_hkt": "2027-01-02 22:32:17 HKT",
+  "updated_at_et": "2027-01-02 09:32:17 ET",
   "last_trade_date": "2026-12-31",
   "is_quadruple_witching": false,
   "benchmarks": {
@@ -31,6 +31,11 @@
     }
   },
   "news": [
+    {
+      "title": "8 Questions To Ask Before You Spend Your Savings",
+      "source": "Trefis",
+      "url": "https://www.trefis.com/stock/spy/articles/639959/8-questions-to-ask-before-you-spend-your-savings/2027-01-01"
+    },
     {
       "title": "He Moves $600,000 Into an Annuity to Survive a Market Crash. Stocks Boom Instead, and He Misses $90,000 of the Ride",
       "source": "24/7 Wall St.",
@@ -75,11 +80,6 @@
       "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest",
       "source": "24/7 Wall St.",
       "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-at-9-3-times-forward-earnings-and-wall-street-is-losing-interest/"
-    },
-    {
-      "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
-      "source": "24/7 Wall St.",
-      "url": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/"
     }
   ],
   "strong_momentum": [
